@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Reciclagem</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Script de Configuração de Cores do Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        eco: {
+                            light: '#e8f5e9',
+                            DEFAULT: '#4ade80',
+                            dark: '#166534',
+                            navbar: '#3f612d', 
+                            button: '#1a2e12' 
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Importação do seu arquivo JavaScript de interação do menu -->
+    <script src="script.js" defer></script>
+</head>
+<body class="bg-gray-50 text-gray-800 antialiased flex flex-col min-h-screen font-sans overflow-x-hidden">
+
+    <!-- Navbar -->
+    <nav class="bg-eco-navbar text-white shadow-md relative z-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                
+                <div class="flex items-center gap-4">
+                    <!-- Ícone Menu Hambúrguer -->
+                    <button id="menu-open-btn" class="text-white hover:text-green-200 focus:outline-none transition p-2 cursor-pointer">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                    
+                    <!-- Logo Circular -->
+                    <div class="w-10 h-10 rounded-full bg-black/40 flex items-center justify-center border border-green-700 shadow-inner">
+                        <svg class="w-6 h-6 text-green-400" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2L9.5 7h5L12 2zM5.5 8L2 14h5.5L10 8H5.5zM18.5 8H14l2.5 6H22l-3.5-6zM12 22l2.5-5h-5L12 22z"/>
+                            <path fill-rule="evenodd" d="M12 4.5L10.5 7h3L12 4.5zm-5 5L4.5 13h3L10 9.5H7zm10 0H14l2.5 3.5h3L17 9.5zm-5 10l1.5-2.5h-3L12 19.5z" clip-rule="evenodd"/>
+                        </svg>
+                    </div>
+                    
+                    <!-- Título -->
+                    <span class="font-bold text-xl tracking-tight">Smart Reciclagem</span>
+                </div>
+
+                <!-- Botões à direita -->
+                <div class="hidden md:flex items-center gap-3">
+                    <button class="px-5 py-2 rounded-lg border border-white/50 text-white font-medium hover:bg-white/10 transition">
+                        Login
+                    </button>
+                    <button class="px-5 py-2 rounded-lg bg-eco-button text-white font-medium hover:bg-black transition shadow-sm">
+                        Registrar-se
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Fundo escurecido (Overlay) para o menu -->
+    <div id="menu-overlay" class="fixed inset-0 bg-black/50 z-40 hidden opacity-0 transition-opacity duration-300 ease-in-out cursor-pointer"></div>
+
+    <!-- Menu Lateral (Drawer) -->
+    <div id="side-drawer" class="fixed top-0 left-0 h-full w-[320px] bg-white z-50 transform -translate-x-full transition-transform duration-300 ease-in-out flex flex-col shadow-2xl">
+        <div class="flex items-center justify-between p-6">
+            <span class="font-extrabold text-2xl text-gray-900 tracking-tight">SMART.</span>
+            <button id="menu-close-btn" class="w-8 h-8 flex items-center justify-center rounded-full bg-gray-100 text-gray-600 hover:bg-gray-200 transition cursor-pointer">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+        </div>
+
+        <div class="px-4 py-2 flex flex-col gap-1 flex-grow">
+            <a href="#" class="flex items-center justify-between px-4 py-3 bg-green-50 rounded-xl group transition">
+                <div class="flex items-center gap-3">
+                    <div class="w-1 h-5 bg-green-600 rounded-full"></div>
+                    <span class="font-semibold text-green-700">Início</span>
+                </div>
+                <svg class="w-4 h-4 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                </svg>
+            </a>
+            <a href="#" class="flex items-center justify-between px-4 py-3 rounded-xl hover:bg-gray-50 text-gray-600 hover:text-gray-900 transition">
+                <span class="font-medium ml-4">Apoie nosso projeto</span>
+                <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+            </a>
+            <a href="#" class="flex items-center justify-between px-4 py-3 rounded-xl hover:bg-gray-50 text-gray-600 hover:text-gray-900 transition">
+                <span class="font-medium ml-4">EcoPontos</span>
+                <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+            </a>
+            <a href="#" class="flex items-center justify-between px-4 py-3 rounded-xl hover:bg-gray-50 text-gray-600 hover:text-gray-900 transition">
+                <span class="font-medium ml-4">Saldo</span>
+                <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+            </a>
+        </div>
+
+        <div class="p-6 border-t border-gray-100">
+            <a href="#" class="flex items-center justify-center w-full px-4 py-3 bg-eco-navbar text-white rounded-xl font-medium hover:bg-green-900 transition shadow-sm">
+                Minha conta
+            </a>
+        </div>
+    </div>
+
+    <!-- Seção Hero -->
+    <header class="relative bg-eco-light py-20 lg:py-32 overflow-hidden">
+        <div class="absolute top-[-50px] right-[-50px] w-64 h-64 bg-green-200 rounded-full mix-blend-multiply filter blur-3xl opacity-70"></div>
+        <div class="absolute bottom-[-50px] left-[-50px] w-72 h-72 bg-green-300 rounded-full mix-blend-multiply filter blur-3xl opacity-50"></div>
+        
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center z-10">
+            <span class="text-eco-dark font-semibold tracking-wider uppercase text-sm mb-4 block">Transformação Sustentável</span>
+            <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-gray-900 mb-6 leading-tight">
+                Transforme seu Resíduo <br class="hidden md:block"> em <span class="text-eco-dark">Valor Real</span>
+            </h1>
+            <p class="mt-4 text-lg md:text-xl text-gray-600 max-w-3xl mx-auto mb-10">
+                A plataforma inteligente que recompensa você por descartar corretamente. 
+                Conectamos cidadãos a pontos de coleta, gerando pontos, benefícios e um impacto ambiental positivo.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <button class="px-8 py-3 rounded-full bg-eco-dark text-white font-bold text-lg hover:bg-green-800 transition shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+                    Comece a Reciclar
+                </button>
+                <button class="px-8 py-3 rounded-full bg-white text-eco-dark font-bold text-lg border border-green-200 hover:bg-green-50 transition shadow-sm">
+                    Entenda o Projeto
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Dashboard -->
+    <section class="py-16 bg-white flex-grow relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900">Visão Geral da sua Conta</h2>
+                <p class="mt-2 text-gray-500">Acompanhe seu impacto e resgate suas recompensas.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 hover:shadow-md transition group">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-lg font-semibold text-gray-700">Saldo de Pontos</h3>
+                        <div class="p-3 bg-green-100 rounded-lg text-eco-dark group-hover:scale-110 transition-transform">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        </div>
+                    </div>
+                    <div class="text-4xl font-bold text-gray-900 mb-2">1.250 <span class="text-base font-medium text-gray-500">pts</span></div>
+                    <p class="text-sm text-green-600 font-medium flex items-center gap-1">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
+                        +300 pontos este mês
+                    </p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 hover:shadow-md transition group">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-lg font-semibold text-gray-700">Locais Próximos</h3>
+                        <div class="p-3 bg-blue-100 rounded-lg text-blue-600 group-hover:scale-110 transition-transform">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                        </div>
+                    </div>
+                    <div class="text-4xl font-bold text-gray-900 mb-2">5 <span class="text-base font-medium text-gray-500">Ecopontos</span></div>
+                    <p class="text-sm text-gray-500 font-medium">Num raio de 5km da sua casa</p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 hover:shadow-md transition group">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-lg font-semibold text-gray-700">Último Descarte</h3>
+                        <div class="p-3 bg-yellow-100 rounded-lg text-yellow-600 group-hover:scale-110 transition-transform">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+                        </div>
+                    </div>
+                    <div class="text-2xl font-bold text-gray-900 mb-1">2.5 kg</div>
+                    <p class="text-sm text-gray-600 font-medium mb-3">Plástico e Alumínio</p>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+</html>
