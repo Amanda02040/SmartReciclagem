@@ -29,7 +29,7 @@
 </head>
 <body class="bg-gray-50 text-gray-800 antialiased flex flex-col min-h-screen font-sans">
 
-    <!-- Navbar Superior -->
+    
     <nav class="bg-eco-navbar text-white shadow-md">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-16">
@@ -47,10 +47,10 @@
         </div>
     </nav>
 
-    <!-- Conteúdo Principal -->
+    
     <main id="historico-container" class="max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8 hidden">
 
-        <!-- Cabeçalho Dinâmico -->
+       
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
                 <span id="badge-perfil" class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-green-100 text-eco-dark mb-2">
@@ -60,7 +60,7 @@
                 <p id="subtitulo-historico" class="text-sm text-gray-500 mt-1">Acompanhe todos os registros detalhados.</p>
             </div>
 
-            <!-- Filtro por Modalidade -->
+            
             <div class="flex items-center gap-2">
                 <label for="filtro-material" class="text-xs font-semibold text-gray-600">Filtrar material:</label>
                 <select id="filtro-material" class="p-2.5 text-sm border border-gray-300 rounded-xl bg-white font-medium text-gray-700 focus:outline-none focus:border-eco-dark">
@@ -74,12 +74,12 @@
             </div>
         </div>
 
-        <!-- Cards de Resumo (3 métricas adaptadas ao perfil) -->
+        
         <div id="resumo-cards" class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <!-- Preenchido via JavaScript -->
+            
         </div>
 
-        <!-- Calculadora de Impacto Ambiental -->
+        
         <section id="painel-impacto" class="bg-gradient-to-r from-eco-navbar to-eco-dark text-white rounded-2xl shadow-sm p-6 sm:p-8">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
                 <div>
@@ -112,27 +112,27 @@
             </div>
         </section>
 
-        <!-- Tabela / Lista de Registros -->
+       
         <section class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
             <div class="px-6 py-5 border-b border-gray-100 flex items-center justify-between">
                 <h2 id="titulo-tabela" class="text-lg font-bold text-gray-900">Registros Detalhados</h2>
                 <span id="contador-registros" class="text-xs font-semibold text-gray-500 bg-gray-100 px-3 py-1 rounded-full">0 registros</span>
             </div>
 
-            <!-- Estado Vazio -->
+            
             <div id="estado-vazio" class="hidden py-14 px-6 text-center">
                 <p class="text-gray-500 font-medium text-base">Nenhum registro encontrado para este filtro.</p>
                 <p id="dica-vazio" class="text-xs text-gray-400 mt-1">As movimentações aparecerão aqui assim que forem registradas.</p>
             </div>
 
-            <!-- Tabela Responsiva -->
+           
             <div id="wrapper-tabela" class="overflow-x-auto">
                 <table class="w-full text-left border-collapse whitespace-nowrap">
                     <thead id="tabela-cabecalho" class="bg-gray-50 text-gray-500 text-xs uppercase tracking-wider border-b border-gray-100">
-                        <!-- Cabeçalho adaptado ao tipo de usuário -->
+                        
                     </thead>
                     <tbody id="tabela-corpo" class="divide-y divide-gray-100 text-sm">
-                        <!-- Linhas preenchidas via JavaScript -->
+                        
                     </tbody>
                 </table>
             </div>
@@ -222,7 +222,7 @@
                     ? todosRegistros
                     : todosRegistros.filter(r => (r.Tipo_Residuo || '').toLowerCase() === filtro.toLowerCase());
 
-                // Cálculos dos cards de resumo (sempre sobre o total geral do usuário)
+                
                 const totalPeso = todosRegistros.reduce((acc, r) => acc + parseFloat(r.Peso_Total_Kg || 0), 0);
                 const totalPontos = todosRegistros.reduce((acc, r) => acc + parseInt(r.Pontos_Gerados || 0), 0);
                 const totalQtd = todosRegistros.length;
@@ -232,7 +232,7 @@
                 const resumoEl = document.getElementById('resumo-cards');
 
                 if (isDono) {
-                    // ===== LAYOUT PARA DONO DE ECOPONTO =====
+                    
                     document.getElementById('badge-perfil').innerText = 'Proprietário de EcoPonto';
                     document.getElementById('badge-perfil').className = 'inline-block px-3 py-1 rounded-full text-xs font-bold bg-green-100 text-green-800 mb-2';
                     document.getElementById('titulo-historico').innerText = `Histórico de Coletas — ${dadosGlobais.nomeLocal}`;
@@ -264,7 +264,7 @@
                         </tr>
                     `;
                 } else {
-                    // ===== LAYOUT PARA USUÁRIO COMUM (CIDADÃO) =====
+                    
                     document.getElementById('badge-perfil').innerText = 'Cidadão Reciclador';
                     document.getElementById('badge-perfil').className = 'inline-block px-3 py-1 rounded-full text-xs font-bold bg-blue-100 text-blue-800 mb-2';
                     document.getElementById('titulo-historico').innerText = 'Meu Histórico de Reciclagem';
@@ -297,7 +297,7 @@
                     `;
                 }
 
-                // Preenchimento das linhas da tabela
+               
                 const corpoTabela = document.getElementById('tabela-corpo');
                 const estadoVazio = document.getElementById('estado-vazio');
                 const wrapperTabela = document.getElementById('wrapper-tabela');
@@ -344,12 +344,12 @@
                 }).join('');
             }
 
-            // Filtro por material
+            
             document.getElementById('filtro-material').addEventListener('change', (e) => {
                 renderizarTela(e.target.value);
             });
 
-            // Busca inicial na API
+           
             try {
                 const resposta = await fetch(`/api/historico/${usuarioId}`);
                 const dados = await resposta.json();
