@@ -13,7 +13,7 @@ app.use(express.static(__dirname));
 const db = mysql.createConnection({
     host: 'localhost',
     user: 'root',
-    password: 'Azul@2025', // <-- COLOQUE A SUA SENHA DO MYSQL AQUI
+    password: '', // <-- COLOQUE A SUA SENHA DO MYSQL AQUI
     database: 'smart_reciclagem'
 });
 
@@ -22,19 +22,18 @@ db.connect((err) => {
     else console.log('Banco de dados conectado!');
 });
 
-// 1. NOVA ROTA: Dados Dinâmicos da Visão Geral (Cidadão vs Dono de EcoPonto)
+
 app.get('/api/dashboard/:idUsuario', (req, res) => {
     const idUsuario = req.params.idUsuario;
 
-    // Verifica primeiro se o usuário é dono de algum EcoPonto
     db.query('SELECT * FROM Ponto_Coleta WHERE ID_Proprietario = ? LIMIT 1', [idUsuario], (err, ecoResults) => {
         if (err) return res.status(500).json({ erro: 'Erro no servidor' });
 
-        // CASO A: O usuário É DONO de um EcoPonto
+       
         if (ecoResults.length > 0) {
             const ponto = ecoResults[0];
 
-            // Busca histórico de descartes recebidos neste EcoPonto
+          
             db.query('SELECT Peso_Total_Kg, Pontos_Gerados FROM Transacao_Descarte WHERE ID_Ponto = ?', [ponto.ID_Ponto], (err, transacoes) => {
                 if (err) return res.status(500).json({ erro: 'Erro ao buscar transações do ecoponto' });
 
@@ -42,7 +41,7 @@ app.get('/api/dashboard/:idUsuario', (req, res) => {
                 const totalEntregas = transacoes.length;
                 const ultimoDescarte = totalEntregas > 0 ? transacoes[totalEntregas - 1] : null;
 
-                // Busca a lotação atual somando todas as categorias da caçamba
+               
                 db.query('SELECT COALESCE(SUM(Peso_Atual_Kg), 0) AS atual, COALESCE(SUM(Capacidade_Max_Kg), 0) AS maximo FROM Capacidade_Ecoponto WHERE ID_Ponto = ?', [ponto.ID_Ponto], (err, capResults) => {
                     const atual = parseFloat(capResults?.[0]?.atual || 0);
                     const maximo = parseFloat(capResults?.[0]?.maximo || 0);
@@ -63,17 +62,17 @@ app.get('/api/dashboard/:idUsuario', (req, res) => {
             });
 
         } else {
-            // CASO B: O usuário É CIDADÃO COMUM (apenas recicla)
+          
             db.query('SELECT Saldo_Pontos FROM Cidadao WHERE ID_Cidadao = ?', [idUsuario], (err, userResults) => {
                 if (err || userResults.length === 0) return res.status(404).json({ erro: 'Usuário não encontrado' });
 
                 const saldoPontos = userResults[0].Saldo_Pontos || 0;
 
-                // Conta quantos EcoPontos ativos existem na rede
+             
                 db.query('SELECT COUNT(*) AS totalAtivos FROM Ponto_Coleta WHERE Ativo = 1', (err, countResults) => {
                     const pontosAtivos = countResults?.[0]?.totalAtivos || 0;
 
-                    // Busca os descartes feitos por este cidadão
+                  
                     db.query('SELECT Peso_Total_Kg, Pontos_Gerados FROM Transacao_Descarte WHERE ID_Cidadao = ?', [idUsuario], (err, transacoes) => {
                         const totalDescartes = transacoes ? transacoes.length : 0;
                         const ultimoDescarte = totalDescartes > 0 ? transacoes[totalDescartes - 1] : null;
@@ -92,7 +91,7 @@ app.get('/api/dashboard/:idUsuario', (req, res) => {
     });
 });
 
-// 2. Login
+
 app.post('/api/login', (req, res) => {
     const { email, senha } = req.body;
     const queryUsuario = 'SELECT ID_Cidadao, Nome FROM Cidadao WHERE Email = ? AND Senha = ?';
@@ -120,7 +119,7 @@ app.post('/api/login', (req, res) => {
     });
 });
 
-// 3. Buscar EcoPontos Ativos com Status Dinâmico de Lotação
+
 app.get('/api/pontos/busca', (req, res) => {
     const termo = req.query.endereco || '';
     const query = `
@@ -163,7 +162,7 @@ app.get('/api/pontos/busca', (req, res) => {
     });
 });
 
-// 4. Cadastrar Cidadão
+
 app.post('/api/cadastro', (req, res) => {
     const { nome, cpf, email, senha } = req.body;
     const query = 'INSERT INTO Cidadao (Nome, CPF, Email, Senha, Saldo_Pontos) VALUES (?, ?, ?, ?, 0)';
@@ -179,7 +178,7 @@ app.post('/api/cadastro', (req, res) => {
     });
 });
 
-// 5. Cadastrar EcoPonto
+
 app.post('/api/ecoponto', (req, res) => {
     const { nome_local, endereco, cnpj, id_proprietario } = req.body;
     const query = "INSERT INTO Ponto_Coleta (Nome_Local, Endereco, CNPJ, Status_Capacidade, ID_Proprietario, Ativo) VALUES (?, ?, ?, 'Normal', ?, 1)";
@@ -211,7 +210,7 @@ app.post('/api/ecoponto', (req, res) => {
     });
 });
 
-// 6. Registrar Descarte (Cálculo Autorizado no Servidor + Antifraude)
+
 app.post('/api/descarte', (req, res) => {
     const { id_proprietario, cpf_cliente, peso, tipo_residuo } = req.body;
     const categoria = tipo_residuo || 'Plástico';
@@ -276,7 +275,7 @@ app.post('/api/descarte', (req, res) => {
     });
 });
 
-// ================= ROTAS DA TELA ADMIN =================
+//  ROTAS DA TELA ADMIN 
 
 app.get('/api/admin/ecoponto/:idProprietario', (req, res) => {
     const idProprietario = req.params.idProprietario;
@@ -351,15 +350,15 @@ app.delete('/api/admin/ecoponto/:idPonto', (req, res) => {
     });
 });
 
-// 12. NOVA ROTA: Histórico Dinâmico (Cidadão vs Dono de EcoPonto)
+
 app.get('/api/historico/:idUsuario', (req, res) => {
     const idUsuario = req.params.idUsuario;
 
-    // Verifica se o usuário é dono de um EcoPonto
+    
     db.query('SELECT ID_Ponto, Nome_Local, Endereco FROM Ponto_Coleta WHERE ID_Proprietario = ? LIMIT 1', [idUsuario], (err, ecoResults) => {
         if (err) return res.status(500).json({ sucesso: false, mensagem: 'Erro no servidor.' });
 
-        // PERFIL 1: DONO DE ECOPONTO (Lista todas as entregas recebidas no seu ponto)
+      
         if (ecoResults.length > 0) {
             const ponto = ecoResults[0];
             const queryDono = `
@@ -389,7 +388,7 @@ app.get('/api/historico/:idUsuario', (req, res) => {
             });
 
         } else {
-            // PERFIL 2: USUÁRIO COMUM (Lista todas as reciclagens feitas por ele)
+        
             db.query('SELECT Saldo_Pontos FROM Cidadao WHERE ID_Cidadao = ?', [idUsuario], (err, userResults) => {
                 if (err || userResults.length === 0) {
                     return res.status(404).json({ sucesso: false, mensagem: 'Usuário não encontrado.' });
@@ -424,7 +423,7 @@ app.get('/api/historico/:idUsuario', (req, res) => {
     });
 });
 
-// 13. NOVA ROTA: Carregar Catálogo de Recompensas, Saldo e Vouchers do Cidadão
+
 app.get('/api/recompensas/:idUsuario', (req, res) => {
     const idUsuario = req.params.idUsuario;
 
@@ -467,7 +466,7 @@ app.get('/api/recompensas/:idUsuario', (req, res) => {
     });
 });
 
-// 14. NOVA ROTA: Resgatar Recompensa e Gerar Voucher
+
 app.post('/api/recompensas/resgatar', (req, res) => {
     const { id_cidadao, id_recompensa } = req.body;
 
@@ -520,7 +519,7 @@ app.post('/api/recompensas/resgatar', (req, res) => {
     });
 });
 
-// 15. NOVA ROTA: Buscar Dados do Perfil do Usuário (Minha Conta)
+
 app.get('/api/usuario/:id', (req, res) => {
     const idUsuario = req.params.id;
     const query = 'SELECT ID_Cidadao, Nome, CPF, Email, Saldo_Pontos FROM Cidadao WHERE ID_Cidadao = ?';
@@ -533,7 +532,7 @@ app.get('/api/usuario/:id', (req, res) => {
     });
 });
 
-// 16. NOVA ROTA: Atualizar Dados do Perfil (Nome, E-mail e Senha opcional)
+
 app.put('/api/usuario/:id', (req, res) => {
     const idUsuario = req.params.id;
     const { nome, email, senha } = req.body;
@@ -542,7 +541,7 @@ app.put('/api/usuario/:id', (req, res) => {
         return res.status(400).json({ sucesso: false, mensagem: 'Nome e e-mail são obrigatórios.' });
     }
 
-    // Se o usuário digitou uma nova senha, atualiza junto; caso contrário, mantém a atual
+   
     const query = senha && senha.trim() !== ''
         ? 'UPDATE Cidadao SET Nome = ?, Email = ?, Senha = ? WHERE ID_Cidadao = ?'
         : 'UPDATE Cidadao SET Nome = ?, Email = ? WHERE ID_Cidadao = ?';
