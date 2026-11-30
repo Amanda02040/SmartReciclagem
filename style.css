@@ -1,10 +1,10 @@
-/* O Tailwind cuida da maioria do estilo, mas este ficheiro garante a organização caso precise adicionar regras globais no futuro */
+
 body {
     margin: 0;
     padding: 0;
 }
 
-/* Garante que o clique nos botões não crie aquele contorno padrão azul em alguns navegadores */
+
 button {
     outline: none !important;
 }
