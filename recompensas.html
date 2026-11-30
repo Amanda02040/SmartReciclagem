@@ -29,7 +29,7 @@
 </head>
 <body class="bg-gray-50 text-gray-800 antialiased flex flex-col min-h-screen font-sans">
 
-    <!-- Navbar Superior -->
+    
     <nav class="bg-eco-navbar text-white shadow-md">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-16">
@@ -47,10 +47,10 @@
         </div>
     </nav>
 
-    <!-- Conteúdo Principal -->
+  
     <main id="recompensas-container" class="max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10 hidden">
 
-        <!-- Banner de Saldo + Filtro -->
+        
         <div class="bg-white rounded-3xl shadow-sm border border-gray-100 p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div>
                 <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-green-100 text-eco-dark mb-2">
@@ -71,7 +71,7 @@
             </div>
         </div>
 
-        <!-- Filtros por Categoria -->
+       
         <div class="flex flex-wrap items-center gap-2">
             <button data-cat="TODAS" class="btn-filtro-cat px-4 py-2 rounded-full text-xs font-bold bg-eco-dark text-white transition cursor-pointer">Todas</button>
             <button data-cat="Mobilidade" class="btn-filtro-cat px-4 py-2 rounded-full text-xs font-bold bg-white border border-gray-200 text-gray-600 hover:bg-gray-100 transition cursor-pointer">Mobilidade</button>
@@ -81,14 +81,14 @@
             <button data-cat="Cultura e Lazer" class="btn-filtro-cat px-4 py-2 rounded-full text-xs font-bold bg-white border border-gray-200 text-gray-600 hover:bg-gray-100 transition cursor-pointer">Cultura e Lazer</button>
         </div>
 
-        <!-- Grid de Recompensas -->
+       
         <section>
             <div id="grid-recompensas" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- Cards gerados via JavaScript -->
+                
             </div>
         </section>
 
-        <!-- Seção: Meus Vouchers Resgatados -->
+        
         <section class="bg-white rounded-3xl shadow-sm border border-gray-100 overflow-hidden">
             <div class="px-6 py-5 border-b border-gray-100 flex items-center justify-between">
                 <div>
@@ -104,13 +104,13 @@
             </div>
 
             <div id="lista-vouchers" class="divide-y divide-gray-100">
-                <!-- Vouchers preenchidos via JavaScript -->
+             
             </div>
         </section>
 
     </main>
 
-    <!-- Modal de Voucher Gerado com Sucesso -->
+    
     <div id="modal-voucher" class="fixed inset-0 bg-black/65 z-50 hidden flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl w-full max-w-md p-8 text-center shadow-2xl">
             <div class="w-16 h-16 rounded-full bg-green-100 text-eco-dark flex items-center justify-center mx-auto mb-4">
@@ -209,7 +209,7 @@
                     `;
                 }).join('');
 
-                // Eventos dos botões de resgate
+                
                 document.querySelectorAll('.btn-resgatar').forEach(btn => {
                     btn.addEventListener('click', async () => {
                         const idRecompensa = btn.getAttribute('data-id');
@@ -243,7 +243,7 @@
                     });
                 });
 
-                // Renderizar lista de vouchers já resgatados
+                
                 const listaVouchersEl = document.getElementById('lista-vouchers');
                 const vazioEl = document.getElementById('vouchers-vazio');
                 document.getElementById('contador-vouchers').innerText = `${listaResgates.length} ${listaResgates.length === 1 ? 'voucher' : 'vouchers'}`;
@@ -271,7 +271,7 @@
                 }
             }
 
-            // Filtros de categoria
+            
             document.querySelectorAll('.btn-filtro-cat').forEach(btn => {
                 btn.addEventListener('click', () => {
                     categoriaAtiva = btn.getAttribute('data-cat');
