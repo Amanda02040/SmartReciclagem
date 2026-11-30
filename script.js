@@ -4,7 +4,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let ecopontoId = localStorage.getItem('smart_eco_id');
     let ecopontoNome = localStorage.getItem('smart_eco_nome');
 
-    // ---- 1. LÓGICA DO MENU LATERAL ----
+   
     const openBtn = document.getElementById('menu-open-btn');
     const closeBtn = document.getElementById('menu-close-btn');
     const drawer = document.getElementById('side-drawer');
@@ -32,7 +32,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (closeBtn) closeBtn.addEventListener('click', closeMenu);
     if (overlay) overlay.addEventListener('click', closeMenu);
 
-    // ---- FUNÇÃO PARA ATUALIZAR A INTERFACE QUANDO ESTIVER LOGADO ----
+    
     function aplicarEstadoLogado(id, nome, ecoId, ecoNome) {
         usuarioLogadoId = id;
         usuarioNome = nome;
@@ -54,7 +54,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (dashCards) dashCards.classList.remove('hidden');
         if (msgLogin) msgLogin.classList.add('hidden');
 
-        // Carrega os dados reais da Visão Geral direto do MySQL
+       
         carregarDashboard(id);
 
         const btnMenuEcoponto = document.getElementById('menu-btn-registrar-ecoponto');
@@ -65,7 +65,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const textoMenuEcoponto = document.getElementById('texto-menu-ecoponto');
 
             if (ecoNome && ecoId) {
-                // É DONO DE ECOPONTO: mostra painel admin e libera o botão de Registrar Descarte
+               
                 if (textoMenuEcoponto) textoMenuEcoponto.innerText = ecoNome + " (Admin)";
                 btnMenuEcoponto.classList.replace('bg-blue-50', 'bg-green-50');
                 btnMenuEcoponto.classList.replace('text-blue-700', 'text-green-700');
@@ -73,7 +73,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 if (btnMenuDescarte) btnMenuDescarte.classList.remove('hidden');
             } else {
-                // É CIDADÃO COMUM: mostra opção de criar ecoponto e ESCONDE o Registrar Descarte
+                
                 if (textoMenuEcoponto) textoMenuEcoponto.innerText = "Registrar ecoponto";
                 btnMenuEcoponto.classList.replace('bg-green-50', 'bg-blue-50');
                 btnMenuEcoponto.classList.replace('text-green-700', 'text-blue-700');
@@ -89,7 +89,7 @@ document.addEventListener('DOMContentLoaded', () => {
         aplicarEstadoLogado(usuarioLogadoId, usuarioNome, ecopontoId, ecopontoNome);
     }
 
-    // Trava de login ao clicar em "Histórico" no menu lateral
+  
     document.getElementById('menu-btn-historico')?.addEventListener('click', (e) => {
         if (!usuarioLogadoId) {
             e.preventDefault();
@@ -99,7 +99,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // ---- 2. LÓGICA DO LOGIN ----
+   
     const modalLogin = document.getElementById('modal-login');
 
     document.getElementById('btn-abrir-login')?.addEventListener('click', () => {
@@ -151,7 +151,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // ---- 3. CARREGAR VISÃO GERAL DINÂMICA (CIDADÃO OU DONO DE ECOPONTO) ----
+  
     async function carregarDashboard(id) {
         try {
             const resposta = await fetch(`/api/dashboard/${id}`);
@@ -161,13 +161,13 @@ document.addEventListener('DOMContentLoaded', () => {
             const dashCards = document.getElementById('dashboard-cards');
             if (!dashCards) return;
 
-            // Localiza o título e subtítulo acima dos cards
+          
             const secaoDash = dashCards.closest('section');
             const tituloEl = secaoDash?.querySelector('h2');
             const subtituloEl = secaoDash?.querySelector('p');
 
             if (dados.tipo === 'proprietario') {
-                // ===== VISÃO DO DONO DE ECOPONTO =====
+               
                 if (tituloEl) tituloEl.innerText = `Visão Geral — ${dados.nomeLocal}`;
                 if (subtituloEl) {
                     const statusTexto = dados.ativo === 1 ? 'EcoPonto Ativo' : 'EcoPonto Desativado';
@@ -223,7 +223,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     </div>
                 `;
             } else {
-                // ===== VISÃO DO CIDADÃO QUE RECICLA =====
+               
                 if (tituloEl) tituloEl.innerText = 'Visão Geral da sua Conta';
                 if (subtituloEl) subtituloEl.innerText = 'Acompanhe seu impacto e resgate suas recompensas.';
 
@@ -283,7 +283,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // ---- 4. BUSCAR ECOPONTO (LISTA DE ATIVOS + ROTA DIRETA NO GOOGLE MAPS) ----
+  
     const modalPontos = document.getElementById('modal-pontos');
 
     async function carregarListaEcopontos(termo = '') {
@@ -386,7 +386,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // ---- 5. CADASTRO DE USUÁRIO ----
+    
     const modalCadastro = document.getElementById('modal-cadastro');
 
     document.getElementById('btn-registrar')?.addEventListener('click', () => {
@@ -426,7 +426,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // ---- 6. BOTÃO DO ECOPONTO NO MENU + VALIDAÇÃO DE ENDEREÇO REAL (VIACEP) ----
+  
     const modalEcoponto = document.getElementById('modal-ecoponto');
     const btnMenuEcoponto = document.getElementById('menu-btn-registrar-ecoponto');
     let cepValidado = false;
@@ -446,14 +446,14 @@ document.addEventListener('DOMContentLoaded', () => {
         modalEcoponto.classList.add('hidden');
     });
 
-    // Se o usuário alterar o CEP após validar, exige nova validação para impedir burla
+    
     document.getElementById('eco-cep')?.addEventListener('input', () => {
         cepValidado = false;
         const statusCep = document.getElementById('status-cep');
         if (statusCep) statusCep.classList.add('hidden');
     });
 
-    // Consulta a API ViaCEP para garantir que o endereço existe
+    
     async function validarCepReal() {
         const cepInput = document.getElementById('eco-cep').value.replace(/\D/g, '');
         const statusCep = document.getElementById('status-cep');
@@ -483,13 +483,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 return false;
             }
 
-            // Preenche com os dados oficiais dos Correios/ViaCEP
+            
             if (data.logradouro) {
                 campoRua.value = `${data.logradouro} - ${data.bairro}`;
                 campoRua.readOnly = true;
                 campoRua.classList.add('bg-gray-100', 'cursor-not-allowed');
             } else {
-                // Caso seja CEP único de cidade pequena sem rua específica
+                
                 campoRua.value = '';
                 campoRua.readOnly = false;
                 campoRua.classList.remove('bg-gray-100', 'cursor-not-allowed');
@@ -512,7 +512,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.getElementById('btn-validar-cep')?.addEventListener('click', validarCepReal);
 
-    // Salva o EcoPonto apenas se o endereço real foi validado
+    
     document.getElementById('btn-salvar-ecoponto')?.addEventListener('click', async () => {
         const nome_local = document.getElementById('eco-nome').value.trim();
         const cnpj = document.getElementById('eco-cnpj').value.trim();
@@ -524,7 +524,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!usuarioLogadoId) return alert("Faça o login antes de registrar um EcoPonto!");
         if (!nome_local || !cnpj) return alert("Preencha o nome do local e o CNPJ!");
 
-        // Se ainda não clicou em "Validar CEP", valida automaticamente antes de salvar
+        
         if (!cepValidado) {
             const ok = await validarCepReal();
             if (!ok) return alert("Não é possível cadastrar: informe um CEP real e válido.");
@@ -566,7 +566,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-   // ---- 7. REGISTRAR DESCARTE (EXCLUSIVO PARA DONOS + CÁLCULO AUTOMÁTICO) ----
+   
     const modalDescarte = document.getElementById('modal-descarte');
     const selectTipoDescarte = document.getElementById('desc-tipo');
     const inputPesoDescarte = document.getElementById('desc-peso');
@@ -653,12 +653,12 @@ document.addEventListener('DOMContentLoaded', () => {
             alert('Erro ao conectar ao servidor para registrar o descarte.');
         }
     });
-    // ---- 8. LÓGICA DO MODAL "ENTENDA O PROJETO" ----
+   
     const modalProjeto = document.getElementById('modal-projeto');
 
     const abrirModalProjeto = (e) => {
         if (e) e.preventDefault();
-        closeMenu(); // Fecha o menu lateral caso tenha sido clicado por lá
+        closeMenu(); 
         modalProjeto?.classList.remove('hidden');
     };
 
@@ -666,20 +666,20 @@ document.addEventListener('DOMContentLoaded', () => {
         modalProjeto?.classList.add('hidden');
     };
 
-    // Os dois botões acionam exatamente a mesma tela
+   
     document.getElementById('btn-entenda-projeto')?.addEventListener('click', abrirModalProjeto);
     document.getElementById('menu-btn-entenda-projeto')?.addEventListener('click', abrirModalProjeto);
 
-    // Botões de fechar
+    
     document.getElementById('btn-fechar-projeto')?.addEventListener('click', fecharModalProjeto);
     document.getElementById('btn-fechar-projeto-x')?.addEventListener('click', fecharModalProjeto);
 
-    // Fecha ao clicar no fundo escuro fora da janela
+  
     modalProjeto?.addEventListener('click', (e) => {
         if (e.target === modalProjeto) fecharModalProjeto();
     });
 
-    // Botão de ação dentro do modal que já leva direto para a busca de EcoPontos
+    
     document.getElementById('btn-projeto-ir-reciclar')?.addEventListener('click', () => {
         fecharModalProjeto();
         modalPontos?.classList.remove('hidden');
@@ -693,7 +693,7 @@ document.addEventListener('DOMContentLoaded', () => {
             modalLogin.classList.remove('hidden');
         }
     });
-    // ---- 9. LÓGICA DO MODAL "MINHA CONTA" (PERFIL, EDIÇÃO E LOGOUT) ----
+    
     const modalConta = document.getElementById('modal-minha-conta');
 
     async function abrirMinhaConta() {
@@ -746,7 +746,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (e.target === modalConta) modalConta.classList.add('hidden');
     });
 
-    // Salvar alterações do perfil
+   
     document.getElementById('btn-salvar-conta')?.addEventListener('click', async () => {
         const nome = document.getElementById('conta-nome').value.trim();
         const email = document.getElementById('conta-email').value.trim();
@@ -777,14 +777,14 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // Sair da conta (Logout)
+   
     document.getElementById('btn-sair-conta')?.addEventListener('click', () => {
         if (confirm('Deseja realmente sair da sua conta?')) {
             localStorage.clear();
             window.location.reload();
         }
     });
-    // ---- 10. MÁSCARAS AUTOMÁTICAS DE CPF, CNPJ E CEP ----
+    
     function formatarCPFInput(valor) {
         return valor
             .replace(/\D/g, '')
@@ -811,7 +811,7 @@ document.addEventListener('DOMContentLoaded', () => {
             .replace(/^(\d{5})(\d)/, '$1-$2');
     }
 
-    // Aplica máscara de CPF no cadastro de usuário e no registro de descarte
+    
     document.querySelectorAll('#cad-cpf, #reg-cpf, #desc-cpf').forEach((campo) => {
         campo.maxLength = 14;
         campo.addEventListener('input', (e) => {
@@ -819,7 +819,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Aplica máscara de CNPJ no cadastro de EcoPonto
+    
     const campoCnpj = document.getElementById('eco-cnpj');
     if (campoCnpj) {
         campoCnpj.maxLength = 18;
@@ -828,7 +828,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Aplica máscara de CEP na validação de endereço
+    
     const campoCep = document.getElementById('eco-cep');
     if (campoCep) {
         campoCep.maxLength = 9;
@@ -837,7 +837,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // ---- 11. ATALHOS DO RODAPÉ INSTITUCIONAL ----
+    
     document.getElementById('footer-btn-projeto')?.addEventListener('click', abrirModalProjeto);
     document.getElementById('footer-btn-ecopontos')?.addEventListener('click', abrirModalEcopontos);
 });
