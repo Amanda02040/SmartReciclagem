@@ -11,7 +11,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     
-    <!-- Script de Configuração de Cores do Tailwind -->
+    
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -34,19 +34,19 @@
         }
     </script>
     
-    <!-- Importação do seu arquivo JavaScript de interação do menu -->
+    
      <script src="toast.js"></script>
     <script src="script.js" defer></script>
 </head>
 <body class="bg-gray-50 text-gray-800 antialiased flex flex-col min-h-screen font-sans overflow-x-hidden">
 
-    <!-- Navbar -->
+    
     <nav class="bg-eco-navbar text-white shadow-md relative z-20">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-16">
                 
                 <div class="flex items-center gap-4">
-                    <!-- Ícone Menu Hambúrguer -->
+                    
                     <button id="menu-open-btn" class="text-white hover:text-green-200 focus:outline-none transition p-2 cursor-pointer">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
@@ -54,7 +54,7 @@
                     </button>
                     
                     <a href="index.html" class="flex items-center gap-3 group">
-                        <!-- Emblema Minimalista: Ciclo + Folha -->
+                      
                         <div class="w-9 h-9 rounded-xl bg-eco-button border border-eco/30 flex items-center justify-center text-eco shadow-sm group-hover:border-eco/70 transition-all duration-300">
                             <svg class="w-5 h-5 group-hover:rotate-12 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M5.5 15.75A7.5 7.5 0 0 1 15.75 5.5" />
@@ -66,7 +66,7 @@
                             </svg>
                         </div>
 
-                        <!-- Tipografia com Contraste -->
+                       
                         <div class="flex items-baseline tracking-tight text-base sm:text-xl leading-none">
                             <span class="font-extrabold text-white">Smart</span>
                             <span class="font-light text-green-100 ml-1">Reciclagem</span>
@@ -75,7 +75,7 @@
                     </a>
                 </div>
 
-                <!-- Botões à direita -->
+               
                 <div class="flex items-center gap-1.5 sm:gap-3">
                     <button id="btn-abrir-login" class="px-3 py-1.5 text-xs sm:px-5 sm:py-2 sm:text-base rounded-lg border border-white/50 text-white font-medium hover:bg-white/10 transition whitespace-nowrap">
                         Login
@@ -89,10 +89,10 @@
         </div>
     </nav>
 
-    <!-- Fundo escurecido (Overlay) para o menu -->
+   
     <div id="menu-overlay" class="fixed inset-0 bg-black/50 z-40 hidden opacity-0 transition-opacity duration-300 ease-in-out cursor-pointer"></div>
 
-    <!-- Menu Lateral (Drawer) -->
+    
     <div id="side-drawer" class="fixed top-0 left-0 h-full w-[320px] bg-white z-50 transform -translate-x-full transition-transform duration-300 ease-in-out flex flex-col shadow-2xl">
         <div class="flex items-center justify-between p-6">
             <span class="font-extrabold text-2xl text-gray-900 tracking-tight">SMART.</span>
@@ -129,14 +129,14 @@
                 <span>Recompensas</span>
                 <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
             </a>
-            <!-- Botão Novo EcoPonto (Aparece só depois do Login) -->
+           
             <a href="#" id="menu-btn-registrar-ecoponto" class="hidden flex items-center justify-between px-4 py-3 mt-2 border border-blue-200 bg-blue-50 rounded-xl hover:bg-blue-100 text-blue-700 transition cursor-pointer">
                 <div class="flex items-center gap-3">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
                     <span id="texto-menu-ecoponto" class="font-semibold">Registrar ecoponto</span>
                 </div>
             </a>
-            <!-- Botão Registrar Descarte (Aparece só depois do Login) -->
+           
             <a href="#" id="menu-btn-registrar-descarte" class="hidden flex items-center justify-between px-4 py-3 mt-2 border border-yellow-200 bg-yellow-50 rounded-xl hover:bg-yellow-100 text-yellow-700 transition cursor-pointer">
                 <div class="flex items-center gap-3">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
@@ -152,7 +152,7 @@
         </div>
     </div>
 
-    <!-- Seção Hero -->
+   
     <header class="relative bg-eco-light py-20 lg:py-32 overflow-hidden">
         <div class="absolute top-[-50px] right-[-50px] w-64 h-64 bg-green-200 rounded-full mix-blend-multiply filter blur-3xl opacity-70"></div>
         <div class="absolute bottom-[-50px] left-[-50px] w-72 h-72 bg-green-300 rounded-full mix-blend-multiply filter blur-3xl opacity-50"></div>
@@ -177,7 +177,7 @@
         </div>
     </header>
 
-    <!-- Dashboard -->
+   
     <section class="py-16 bg-white flex-grow relative">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-12">
@@ -185,14 +185,14 @@
                 <p class="mt-2 text-gray-500">Acompanhe seu impacto e resgate suas recompensas.</p>
             </div>
 
-            <!-- MENSAGEM PARA QUANDO ESTIVER DESLOGADO -->
+            
             <div id="msg-facalogin" class="text-center py-10 bg-gray-50 rounded-2xl border border-dashed border-gray-300">
                 <p class="text-gray-500 font-medium text-lg">Faça o login para visualizar seus dados de reciclagem.</p>
             </div>
 
-            <!-- Grid de Cards (Adicionado o id e a classe 'hidden' para começar escondido) -->
+            
             <div id="dashboard-cards" class="grid grid-cols-1 md:grid-cols-3 gap-8 hidden">
-                <!-- Card 1 -->
+               
                 <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 hover:shadow-md transition group">
                     <div class="flex items-center justify-between mb-4">
                         <h3 class="text-lg font-semibold text-gray-700">Saldo de Pontos</h3>
@@ -207,7 +207,7 @@
                     </p>
                 </div>
 
-                <!-- Card 2 -->
+               
                 <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 hover:shadow-md transition group">
                     <div class="flex items-center justify-between mb-4">
                         <h3 class="text-lg font-semibold text-gray-700">Locais Próximos</h3>
@@ -219,7 +219,7 @@
                     <p class="text-sm text-gray-500 font-medium">Num raio de 5km da sua casa</p>
                 </div>
 
-                <!-- Card 3 -->
+                
                 <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 hover:shadow-md transition group">
                     <div class="flex items-center justify-between mb-4">
                         <h3 class="text-lg font-semibold text-gray-700">Último Descarte</h3>
@@ -234,12 +234,11 @@
         </div>
     </section>
     
-    <!-- ================= RODAPÉ INSTITUCIONAL ================= -->
     <footer class="bg-eco-button text-gray-300 mt-16 border-t border-white/10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
             <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
                 
-                <!-- Coluna 1: Marca e Propósito -->
+               
                 <div class="space-y-4">
                     <div class="flex items-center gap-2.5">
                         <div class="w-8 h-8 rounded-full bg-eco-navbar flex items-center justify-center text-eco font-bold">
@@ -256,7 +255,7 @@
                     </div>
                 </div>
 
-                <!-- Coluna 2: Navegação Rápida -->
+                
                 <div>
                     <h3 class="text-xs font-extrabold uppercase tracking-wider text-white mb-4">Navegação Rápida</h3>
                     <ul class="space-y-2.5 text-sm">
@@ -283,7 +282,7 @@
                     </ul>
                 </div>
 
-                <!-- Coluna 3: Ecossistema e Participação -->
+                
                 <div>
                     <h3 class="text-xs font-extrabold uppercase tracking-wider text-white mb-4">Como Participar</h3>
                     <ul class="space-y-3 text-sm text-gray-400">
@@ -300,7 +299,7 @@
 
             </div>
 
-            <!-- Linha Inferior de Copyright -->
+            
             <div class="mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-400">
                 <p>© 2026 Smart Reciclagem. Todos os direitos reservados.</p>
                 <p>Tecnologia aplicada à sustentabilidade urbana.</p>
@@ -330,7 +329,7 @@
 
     <!-- ================= MODAIS (JANELAS) ================= -->
     
-    <!-- Modal de Login -->
+    
     <div id="modal-login" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center">
         <div class="bg-white p-8 rounded-2xl w-full max-w-md shadow-2xl">
             <h2 class="text-3xl font-bold text-gray-900 mb-6 text-center">Entrar na Conta</h2>
@@ -344,7 +343,7 @@
         </div>
     </div>
 
-    <!-- Modal de Buscar EcoPonto (Com seleção e rota automática no Google Maps) -->
+    
     <div id="modal-pontos" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4">
         <div class="bg-white p-8 rounded-2xl w-full max-w-lg shadow-2xl">
             <h2 class="text-2xl font-bold text-gray-900 mb-2">Encontrar EcoPonto</h2>
@@ -355,15 +354,15 @@
                 <button id="btn-buscar-ponto" class="px-5 py-3 bg-blue-600 text-white rounded-lg font-bold hover:bg-blue-700 transition cursor-pointer">Buscar</button>
             </div>
             
-            <!-- Onde os resultados clicáveis vão aparecer -->
+           
             <div id="lista-resultados" class="space-y-3 max-h-72 overflow-y-auto mb-4">
-                <!-- Os cards interativos serão injetados aqui pelo JavaScript -->
+                
             </div>
             
             <button id="btn-fechar-pontos" class="w-full py-2.5 bg-gray-100 text-gray-600 rounded-lg font-medium hover:bg-gray-200 transition cursor-pointer">Fechar Janela</button>
         </div>
     </div>
-    <!-- Modal de Criar Conta -->
+   
     <div id="modal-cadastro" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center">
         <div class="bg-white p-8 rounded-2xl w-full max-w-md shadow-2xl">
             <h2 class="text-3xl font-bold text-gray-900 mb-6 text-center">Criar Conta</h2>
@@ -378,7 +377,7 @@
         </div>
     </div>
 
-    <!-- Modal de Registrar EcoPonto (Com Validação de Endereço Real via ViaCEP) -->
+   
     <div id="modal-ecoponto" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4">
         <div class="bg-white p-8 rounded-2xl w-full max-w-md shadow-2xl max-h-[90vh] overflow-y-auto">
             <h2 class="text-2xl font-bold text-gray-900 mb-1 text-center">Registrar EcoPonto</h2>
@@ -388,7 +387,7 @@
                 <input type="text" id="eco-nome" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500" placeholder="Nome do Local (Ex: Recicla Centro)">
                 <input type="text" id="eco-cnpj" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500" placeholder="CNPJ">
 
-                <!-- Campo de CEP + Botão de Validação -->
+               
                 <div class="flex gap-2">
                     <input type="text" id="eco-cep" maxlength="9" class="flex-grow p-3 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500" placeholder="CEP (Ex: 01001-000)">
                     <button type="button" id="btn-validar-cep" class="px-4 py-3 bg-gray-800 text-white text-sm rounded-lg font-semibold hover:bg-black transition whitespace-nowrap cursor-pointer">
@@ -396,10 +395,10 @@
                     </button>
                 </div>
 
-                <!-- Mensagem de status da API ViaCEP -->
+               
                 <p id="status-cep" class="text-xs font-medium hidden"></p>
 
-                <!-- Campos preenchidos e travados pela API -->
+              
                 <input type="text" id="eco-rua" readonly class="w-full p-3 border border-gray-200 bg-gray-100 text-gray-600 rounded-lg text-sm cursor-not-allowed" placeholder="Rua / Bairro (preenchido automaticamente)">
                 
                 <div class="flex gap-2">
@@ -416,7 +415,7 @@
             </div>
         </div>
     </div>
-    <!-- Modal de Registrar Descarte (Exclusivo para Proprietários + Pontuação Automática) -->
+    
     <div id="modal-descarte" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4">
         <div class="bg-white p-8 rounded-2xl w-full max-w-md shadow-2xl">
             <h2 class="text-2xl font-bold text-gray-900 mb-1 text-center">Registrar Entrega</h2>
@@ -456,11 +455,11 @@
             </div>
         </div>
     </div>
-    <!-- Modal "Entenda o Projeto" (Manifesto e Propósito) -->
+    
     <div id="modal-projeto" class="fixed inset-0 bg-black/65 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl w-full max-w-2xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
             
-            <!-- Topo Visual Inspirador -->
+          
             <div class="bg-eco-navbar text-white px-8 py-8 relative">
                 <button id="btn-fechar-projeto-x" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition cursor-pointer">
                     ✕
@@ -476,10 +475,10 @@
                 </p>
             </div>
 
-            <!-- Corpo da História (Com rolagem suave) -->
+            
             <div class="p-6 sm:p-8 overflow-y-auto space-y-6 text-gray-700">
                 
-                <!-- Bloco de Propósito -->
+              
                 <div class="bg-green-50/70 border border-green-100 rounded-2xl p-5">
                     <h3 class="font-bold text-eco-dark text-base mb-1.5">Por que criamos esta rede?</h3>
                     <p class="text-sm text-gray-600 leading-relaxed">
@@ -487,7 +486,7 @@
                     </p>
                 </div>
 
-                <!-- 3 Pilares do Projeto -->
+               
                 <div>
                     <h3 class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-3">Como geramos impacto real</h3>
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -525,13 +524,13 @@
                     </div>
                 </div>
 
-                <!-- Frase de Fechamento -->
+                
                 <p class="text-center text-sm font-medium text-gray-500 italic pt-1">
                     "Pequenas escolhas, repetidas por milhares de pessoas, mudam o futuro de uma cidade inteira."
                 </p>
             </div>
 
-            <!-- Rodapé com Ações -->
+           
             <div class="px-6 sm:px-8 py-4 bg-gray-50 border-t border-gray-100 flex flex-col sm:flex-row items-center justify-between gap-3">
                 <button id="btn-fechar-projeto" class="w-full sm:w-auto px-5 py-2.5 text-sm font-semibold text-gray-600 hover:text-gray-900 transition cursor-pointer">
                     Voltar para a tela inicial
@@ -543,11 +542,11 @@
 
         </div>
     </div>
-    <!-- Modal "Minha Conta" (Perfil, Edição de Dados e Logout) -->
+    
     <div id="modal-minha-conta" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl w-full max-w-md shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
             
-            <!-- Cabeçalho do Perfil -->
+            
             <div class="bg-eco-navbar text-white px-7 py-6 relative">
                 <button id="btn-fechar-conta-x" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition cursor-pointer">
                     ✕
@@ -566,7 +565,7 @@
                 </div>
             </div>
 
-            <!-- Formulário de Dados -->
+           
             <div class="p-7 overflow-y-auto space-y-4">
                 <div>
                     <label class="block text-xs font-semibold text-gray-600 mb-1">Nome Completo</label>
