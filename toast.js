@@ -81,16 +81,16 @@
         toast.querySelector('button').addEventListener('click', fecharToast);
         container.appendChild(toast);
 
-        // Animação de entrada suave
+      
         requestAnimationFrame(() => {
             toast.classList.remove('translate-x-full', 'opacity-0');
         });
 
-        // Desaparece sozinho após 4,5 segundos
+        
         setTimeout(fecharToast, 4500);
     };
 
-    // Substitui o alert() padrão pelo novo sistema de notificações
+    
     window.alert = function (mensagem) {
         window.mostrarToast(mensagem);
     };
