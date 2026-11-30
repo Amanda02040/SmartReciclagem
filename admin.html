@@ -29,7 +29,7 @@
 </head>
 <body class="bg-gray-50 text-gray-800 antialiased flex flex-col min-h-screen font-sans">
 
-    <!-- Navbar Superior -->
+    
     <nav class="bg-eco-navbar text-white shadow-md">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-16">
@@ -47,10 +47,10 @@
         </div>
     </nav>
 
-    <!-- Conteúdo Principal -->
+   
     <main id="admin-container" class="max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8 hidden">
 
-        <!-- Cabeçalho + Ativar / Desativar EcoPonto -->
+        
         <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
                 <div class="flex items-center gap-3">
@@ -67,7 +67,7 @@
             </button>
         </div>
 
-        <!-- Seção 1: Dados Cadastrais (Nome e Endereço editáveis, CNPJ bloqueado) -->
+       
         <section class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-8">
             <h2 class="text-xl font-bold text-gray-900 mb-1">Informações do Local</h2>
             <p class="text-sm text-gray-500 mb-6">Atualize o nome fantasia ou endereço. Por segurança fiscal, o CNPJ não pode ser alterado.</p>
@@ -99,7 +99,7 @@
             </div>
         </section>
 
-        <!-- Seção 2: Capacidade Máxima por Tipo de Lixo e Barra de Progresso -->
+        
         <section class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-8">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
                 <div>
@@ -109,7 +109,7 @@
             </div>
 
             <div id="lista-capacidades" class="space-y-6">
-                <!-- Os cards de cada material serão gerados via JavaScript -->
+                
             </div>
 
             <div class="mt-8 pt-5 border-t border-gray-100 flex justify-end">
@@ -119,7 +119,7 @@
             </div>
         </section>
 
-        <!-- Seção 3: Zona de Perigo (Excluir EcoPonto) -->
+        
         <section class="bg-red-50/60 rounded-2xl border border-red-200 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
                 <h2 class="text-lg font-bold text-red-700">Excluir EcoPonto</h2>
@@ -137,7 +137,7 @@
             const usuarioId = localStorage.getItem('smart_user_id');
             const usuarioNome = localStorage.getItem('smart_user_nome');
 
-            // Trava de segurança: bloqueia acesso direto sem login
+            
             if (!usuarioId) {
                 alert('Acesso restrito! Faça login como proprietário de um EcoPonto.');
                 window.location.href = 'index.html';
@@ -149,7 +149,7 @@
             let dadosEcoponto = null;
             let listaCapacidades = [];
 
-            // 1. Carregar dados do EcoPonto do proprietário
+          
             async function carregarDadosAdmin() {
                 try {
                     const resposta = await fetch(`/api/admin/ecoponto/${usuarioId}`);
@@ -171,14 +171,14 @@
                 }
             }
 
-            // 2. Renderizar os dados na tela
+           
             function renderizarInterface() {
                 document.getElementById('titulo-ecoponto').innerText = dadosEcoponto.Nome_Local;
                 document.getElementById('edit-nome').value = dadosEcoponto.Nome_Local;
                 document.getElementById('edit-endereco').value = dadosEcoponto.Endereco;
                 document.getElementById('edit-cnpj').value = dadosEcoponto.CNPJ;
 
-                // Status Ativo / Desativado
+              
                 const badge = document.getElementById('badge-status');
                 const btnStatus = document.getElementById('btn-toggle-status');
 
@@ -194,7 +194,7 @@
                     btnStatus.className = 'px-5 py-2.5 rounded-xl font-bold text-sm transition shadow-sm bg-green-600 text-white hover:bg-green-700 cursor-pointer';
                 }
 
-                // Renderizar Barras de Capacidade
+               
                 const containerCap = document.getElementById('lista-capacidades');
                 containerCap.innerHTML = '';
 
@@ -204,7 +204,7 @@
                     let porcentagem = Math.round((atual / max) * 100);
                     if (porcentagem > 100) porcentagem = 100;
 
-                    // Cor dinâmica da barra conforme lotação
+                   
                     let corBarra = 'bg-green-500';
                     let corTexto = 'text-green-700';
                     if (porcentagem >= 90) {
@@ -243,7 +243,7 @@
                     `;
                 });
 
-                // Eventos para atualizar o preview da barra ao digitar nova capacidade máxima
+                
                 document.querySelectorAll('.input-cap-max').forEach(input => {
                     input.addEventListener('input', (e) => {
                         const idx = e.target.getAttribute('data-index');
@@ -254,7 +254,7 @@
                     });
                 });
 
-                // Evento para o botão "Esvaziar" (zera o peso atual quando o caminhão coleta)
+                
                 document.querySelectorAll('.btn-zerar-peso').forEach(btn => {
                     btn.addEventListener('click', (e) => {
                         const idx = e.target.getAttribute('data-index');
@@ -264,7 +264,7 @@
                 });
             }
 
-            // 3. Ativar / Desativar EcoPonto
+           
             document.getElementById('btn-toggle-status').addEventListener('click', async () => {
                 const novoStatus = dadosEcoponto.Ativo === 1 ? 0 : 1;
 
@@ -286,7 +286,7 @@
                 }
             });
 
-            // 4. Salvar Nome e Endereço (CNPJ não é enviado)
+           
             document.getElementById('btn-salvar-info').addEventListener('click', async () => {
                 const nome_local = document.getElementById('edit-nome').value.trim();
                 const endereco = document.getElementById('edit-endereco').value.trim();
@@ -313,7 +313,7 @@
                 }
             });
 
-            // 5. Salvar Capacidades Máximas no MySQL
+            
             document.getElementById('btn-salvar-capacidades').addEventListener('click', async () => {
                 try {
                     const resposta = await fetch(`/api/admin/ecoponto/${dadosEcoponto.ID_Ponto}/capacidades`, {
@@ -332,7 +332,7 @@
                 }
             });
 
-            // 6. Excluir EcoPonto
+           
             document.getElementById('btn-excluir-ecoponto').addEventListener('click', async () => {
                 const confirmar = confirm(`Tem certeza absoluta que deseja EXCLUIR o EcoPonto "${dadosEcoponto.Nome_Local}"? Esta ação não pode ser desfeita.`);
                 if (!confirmar) return;
