@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta name="robots" content="noindex, nofollow">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Histórico | Smart Reciclagem</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="toast.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        eco: {
+                            light: '#e8f5e9',
+                            DEFAULT: '#4ade80',
+                            dark: '#166534',
+                            navbar: '#3f612d',
+                            button: '#1a2e12'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 text-gray-800 antialiased flex flex-col min-h-screen font-sans">
+
+    <!-- Navbar Superior -->
+    <nav class="bg-eco-navbar text-white shadow-md">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center gap-4">
+                    <a href="index.html" class="flex items-center gap-2 px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20 transition text-sm font-medium">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                        Voltar ao Início
+                    </a>
+                    <span class="font-bold text-lg tracking-tight hidden sm:inline">Histórico de Atividades</span>
+                </div>
+                <div id="hist-user-badge" class="px-4 py-1.5 rounded-lg bg-eco-button text-white text-sm font-medium">
+                    Carregando...
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Conteúdo Principal -->
+    <main id="historico-container" class="max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8 hidden">
+
+        <!-- Cabeçalho Dinâmico -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+                <span id="badge-perfil" class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-green-100 text-eco-dark mb-2">
+                    Perfil
+                </span>
+                <h1 id="titulo-historico" class="text-2xl sm:text-3xl font-extrabold text-gray-900">Meu Histórico</h1>
+                <p id="subtitulo-historico" class="text-sm text-gray-500 mt-1">Acompanhe todos os registros detalhados.</p>
+            </div>
+
+            <!-- Filtro por Modalidade -->
+            <div class="flex items-center gap-2">
+                <label for="filtro-material" class="text-xs font-semibold text-gray-600">Filtrar material:</label>
+                <select id="filtro-material" class="p-2.5 text-sm border border-gray-300 rounded-xl bg-white font-medium text-gray-700 focus:outline-none focus:border-eco-dark">
+                    <option value="TODOS">Todos os materiais</option>
+                    <option value="Plástico">Plástico</option>
+                    <option value="Papel e Papelão">Papel e Papelão</option>
+                    <option value="Vidro">Vidro</option>
+                    <option value="Metal">Metal</option>
+                    <option value="Eletrônicos">Eletrônicos</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Cards de Resumo (3 métricas adaptadas ao perfil) -->
+        <div id="resumo-cards" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Preenchido via JavaScript -->
+        </div>
+
+        <!-- Calculadora de Impacto Ambiental -->
+        <section id="painel-impacto" class="bg-gradient-to-r from-eco-navbar to-eco-dark text-white rounded-2xl shadow-sm p-6 sm:p-8">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-green-200">Calculadora Ecológica</span>
+                    <h2 id="titulo-impacto" class="text-xl font-extrabold mt-0.5">Seu Impacto Ambiental Positivo</h2>
+                </div>
+                <span class="text-xs text-green-100/85 bg-white/10 px-3 py-1.5 rounded-full self-start sm:self-auto">
+                    Calculado por modalidade e peso reciclado
+                </span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="bg-white/10 border border-white/15 rounded-xl p-4">
+                    <p class="text-xs font-semibold text-green-200 uppercase">Emissões Evitadas</p>
+                    <p id="impacto-co2" class="text-2xl sm:text-3xl font-extrabold mt-1">0.0 <span class="text-sm font-medium text-green-100">kg CO₂</span></p>
+                    <p class="text-xs text-green-100/75 mt-1">Gases de efeito estufa barrados</p>
+                </div>
+
+                <div class="bg-white/10 border border-white/15 rounded-xl p-4">
+                    <p class="text-xs font-semibold text-green-200 uppercase">Água Preservada</p>
+                    <p id="impacto-agua" class="text-2xl sm:text-3xl font-extrabold mt-1">0 <span class="text-sm font-medium text-green-100">Litros</span></p>
+                    <p class="text-xs text-green-100/75 mt-1">Economizados na cadeia industrial</p>
+                </div>
+
+                <div class="bg-white/10 border border-white/15 rounded-xl p-4">
+                    <p class="text-xs font-semibold text-green-200 uppercase">Energia Poupada</p>
+                    <p id="impacto-energia" class="text-2xl sm:text-3xl font-extrabold mt-1">0.0 <span class="text-sm font-medium text-green-100">kWh</span></p>
+                    <p class="text-xs text-green-100/75 mt-1">Redução no consumo elétrico</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tabela / Lista de Registros -->
+        <section class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+            <div class="px-6 py-5 border-b border-gray-100 flex items-center justify-between">
+                <h2 id="titulo-tabela" class="text-lg font-bold text-gray-900">Registros Detalhados</h2>
+                <span id="contador-registros" class="text-xs font-semibold text-gray-500 bg-gray-100 px-3 py-1 rounded-full">0 registros</span>
+            </div>
+
+            <!-- Estado Vazio -->
+            <div id="estado-vazio" class="hidden py-14 px-6 text-center">
+                <p class="text-gray-500 font-medium text-base">Nenhum registro encontrado para este filtro.</p>
+                <p id="dica-vazio" class="text-xs text-gray-400 mt-1">As movimentações aparecerão aqui assim que forem registradas.</p>
+            </div>
+
+            <!-- Tabela Responsiva -->
+            <div id="wrapper-tabela" class="overflow-x-auto">
+                <table class="w-full text-left border-collapse whitespace-nowrap">
+                    <thead id="tabela-cabecalho" class="bg-gray-50 text-gray-500 text-xs uppercase tracking-wider border-b border-gray-100">
+                        <!-- Cabeçalho adaptado ao tipo de usuário -->
+                    </thead>
+                    <tbody id="tabela-corpo" class="divide-y divide-gray-100 text-sm">
+                        <!-- Linhas preenchidas via JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const usuarioId = localStorage.getItem('smart_user_id');
+            const usuarioNome = localStorage.getItem('smart_user_nome');
+
+            if (!usuarioId) {
+                alert('Faça login para acessar o seu histórico!');
+                window.location.href = 'index.html';
+                return;
+            }
+
+            document.getElementById('hist-user-badge').innerText = 'Olá, ' + usuarioNome.split(' ')[0];
+
+            let dadosGlobais = null;
+
+            function formatarData(dataIso) {
+                if (!dataIso) return 'Data não registrada';
+                const data = new Date(dataIso);
+                return data.toLocaleDateString('pt-BR') + ' às ' + data.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+            }
+
+            function formatarCPF(cpf) {
+                if (!cpf) return '---';
+                const limpo = cpf.replace(/\D/g, '');
+                if (limpo.length !== 11) return cpf;
+                return `${limpo.slice(0, 3)}.***.***-${limpo.slice(9)}`;
+            }
+
+            function badgeMaterial(tipo) {
+                const mat = tipo || 'Reciclável';
+                const cores = {
+                    'Plástico': 'bg-red-100 text-red-700',
+                    'Papel e Papelão': 'bg-blue-100 text-blue-700',
+                    'Vidro': 'bg-emerald-100 text-emerald-700',
+                    'Metal': 'bg-amber-100 text-amber-700',
+                    'Eletrônicos': 'bg-purple-100 text-purple-700'
+                };
+                const classe = cores[mat] || 'bg-gray-100 text-gray-700';
+                return `<span class="px-2.5 py-1 rounded-full text-xs font-bold ${classe}">${mat}</span>`;
+            }
+
+            function atualizarCalculadoraImpacto(registros, isDono) {
+                const FATORES_IMPACTO = {
+                    'Plástico':        { co2: 1.5, agua: 180, energia: 5.7 },
+                    'Papel e Papelão': { co2: 1.2, agua: 30,  energia: 4.0 },
+                    'Vidro':           { co2: 0.3, agua: 15,  energia: 0.6 },
+                    'Metal':           { co2: 9.0, agua: 40,  energia: 14.0 },
+                    'Eletrônicos':     { co2: 4.0, agua: 250, energia: 8.5 }
+                };
+
+                let totalCo2 = 0;
+                let totalAgua = 0;
+                let totalEnergia = 0;
+
+                registros.forEach(item => {
+                    const peso = parseFloat(item.Peso_Total_Kg) || 0;
+                    const fator = FATORES_IMPACTO[item.Tipo_Residuo] || { co2: 2.0, agua: 50, energia: 5.0 };
+
+                    totalCo2 += peso * fator.co2;
+                    totalAgua += peso * fator.agua;
+                    totalEnergia += peso * fator.energia;
+                });
+
+                const tituloImpacto = document.getElementById('titulo-impacto');
+                if (tituloImpacto) {
+                    tituloImpacto.innerText = isDono
+                        ? 'Impacto Ambiental Gerado pelo EcoPonto'
+                        : 'Seu Impacto Ambiental Positivo';
+                }
+
+                document.getElementById('impacto-co2').innerHTML = `${totalCo2.toFixed(1)} <span class="text-sm font-medium text-green-100">kg CO₂</span>`;
+                document.getElementById('impacto-agua').innerHTML = `${Math.round(totalAgua).toLocaleString('pt-BR')} <span class="text-sm font-medium text-green-100">Litros</span>`;
+                document.getElementById('impacto-energia').innerHTML = `${totalEnergia.toFixed(1)} <span class="text-sm font-medium text-green-100">kWh</span>`;
+            }
+
+            function renderizarTela(filtro = 'TODOS') {
+                const isDono = dadosGlobais.tipo === 'proprietario';
+                const todosRegistros = dadosGlobais.registros || [];
+                const filtrados = filtro === 'TODOS'
+                    ? todosRegistros
+                    : todosRegistros.filter(r => (r.Tipo_Residuo || '').toLowerCase() === filtro.toLowerCase());
+
+                // Cálculos dos cards de resumo (sempre sobre o total geral do usuário)
+                const totalPeso = todosRegistros.reduce((acc, r) => acc + parseFloat(r.Peso_Total_Kg || 0), 0);
+                const totalPontos = todosRegistros.reduce((acc, r) => acc + parseInt(r.Pontos_Gerados || 0), 0);
+                const totalQtd = todosRegistros.length;
+
+                atualizarCalculadoraImpacto(todosRegistros, isDono);
+
+                const resumoEl = document.getElementById('resumo-cards');
+
+                if (isDono) {
+                    // ===== LAYOUT PARA DONO DE ECOPONTO =====
+                    document.getElementById('badge-perfil').innerText = 'Proprietário de EcoPonto';
+                    document.getElementById('badge-perfil').className = 'inline-block px-3 py-1 rounded-full text-xs font-bold bg-green-100 text-green-800 mb-2';
+                    document.getElementById('titulo-historico').innerText = `Histórico de Coletas — ${dadosGlobais.nomeLocal}`;
+                    document.getElementById('subtitulo-historico').innerText = dadosGlobais.enderecoLocal;
+                    document.getElementById('titulo-tabela').innerText = 'Entregas Recebidas no EcoPonto';
+
+                    resumoEl.innerHTML = `
+                        <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                            <p class="text-sm font-medium text-gray-500">Total Coletado no Ponto</p>
+                            <p class="text-3xl font-extrabold text-gray-900 mt-1">${totalPeso.toFixed(2)} <span class="text-base font-medium text-gray-400">kg</span></p>
+                        </div>
+                        <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                            <p class="text-sm font-medium text-gray-500">Entregas Recebidas</p>
+                            <p class="text-3xl font-extrabold text-gray-900 mt-1">${totalQtd} <span class="text-base font-medium text-gray-400">${totalQtd === 1 ? 'registro' : 'registros'}</span></p>
+                        </div>
+                        <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                            <p class="text-sm font-medium text-gray-500">Pontos Distribuídos aos Cidadãos</p>
+                            <p class="text-3xl font-extrabold text-eco-dark mt-1">${totalPontos} <span class="text-base font-medium text-gray-400">pts</span></p>
+                        </div>
+                    `;
+
+                    document.getElementById('tabela-cabecalho').innerHTML = `
+                        <tr>
+                            <th class="py-3.5 px-6">Data e Hora</th>
+                            <th class="py-3.5 px-6">Cidadão</th>
+                            <th class="py-3.5 px-6">Modalidade</th>
+                            <th class="py-3.5 px-6">Peso Recebido</th>
+                            <th class="py-3.5 px-6 text-right">Pontos Gerados</th>
+                        </tr>
+                    `;
+                } else {
+                    // ===== LAYOUT PARA USUÁRIO COMUM (CIDADÃO) =====
+                    document.getElementById('badge-perfil').innerText = 'Cidadão Reciclador';
+                    document.getElementById('badge-perfil').className = 'inline-block px-3 py-1 rounded-full text-xs font-bold bg-blue-100 text-blue-800 mb-2';
+                    document.getElementById('titulo-historico').innerText = 'Meu Histórico de Reciclagem';
+                    document.getElementById('subtitulo-historico').innerText = 'Confira todas as suas entregas realizadas nos EcoPontos parceiros.';
+                    document.getElementById('titulo-tabela').innerText = 'Minhas Entregas Realizadas';
+
+                    resumoEl.innerHTML = `
+                        <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                            <p class="text-sm font-medium text-gray-500">Saldo Atual Disponível</p>
+                            <p class="text-3xl font-extrabold text-eco-dark mt-1">${dadosGlobais.saldoAtual} <span class="text-base font-medium text-gray-400">pts</span></p>
+                        </div>
+                        <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                            <p class="text-sm font-medium text-gray-500">Peso Total Reciclado</p>
+                            <p class="text-3xl font-extrabold text-gray-900 mt-1">${totalPeso.toFixed(2)} <span class="text-base font-medium text-gray-400">kg</span></p>
+                        </div>
+                        <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                            <p class="text-sm font-medium text-gray-500">Total de Descartes</p>
+                            <p class="text-3xl font-extrabold text-gray-900 mt-1">${totalQtd} <span class="text-base font-medium text-gray-400">${totalQtd === 1 ? 'entrega' : 'entregas'}</span></p>
+                        </div>
+                    `;
+
+                    document.getElementById('tabela-cabecalho').innerHTML = `
+                        <tr>
+                            <th class="py-3.5 px-6">Data e Hora</th>
+                            <th class="py-3.5 px-6">EcoPonto</th>
+                            <th class="py-3.5 px-6">Modalidade</th>
+                            <th class="py-3.5 px-6">Peso Entregue</th>
+                            <th class="py-3.5 px-6 text-right">Pontuação Recebida</th>
+                        </tr>
+                    `;
+                }
+
+                // Preenchimento das linhas da tabela
+                const corpoTabela = document.getElementById('tabela-corpo');
+                const estadoVazio = document.getElementById('estado-vazio');
+                const wrapperTabela = document.getElementById('wrapper-tabela');
+                document.getElementById('contador-registros').innerText = `${filtrados.length} ${filtrados.length === 1 ? 'registro' : 'registros'}`;
+
+                if (filtrados.length === 0) {
+                    corpoTabela.innerHTML = '';
+                    wrapperTabela.classList.add('hidden');
+                    estadoVazio.classList.remove('hidden');
+                    return;
+                }
+
+                estadoVazio.classList.add('hidden');
+                wrapperTabela.classList.remove('hidden');
+
+                corpoTabela.innerHTML = filtrados.map(item => {
+                    if (isDono) {
+                        return `
+                            <tr class="hover:bg-gray-50 transition">
+                                <td class="py-4 px-6 text-gray-600 whitespace-nowrap">${formatarData(item.Data_Descarte)}</td>
+                                <td class="py-4 px-6">
+                                    <div class="font-semibold text-gray-900">${item.Nome_Cidadao}</div>
+                                    <div class="text-xs text-gray-400">CPF: ${formatarCPF(item.CPF_Cidadao)}</div>
+                                </td>
+                                <td class="py-4 px-6">${badgeMaterial(item.Tipo_Residuo)}</td>
+                                <td class="py-4 px-6 font-semibold text-gray-800">${parseFloat(item.Peso_Total_Kg).toFixed(2)} kg</td>
+                                <td class="py-4 px-6 text-right font-bold text-blue-600">+${item.Pontos_Gerados} pts</td>
+                            </tr>
+                        `;
+                    } else {
+                        return `
+                            <tr class="hover:bg-gray-50 transition">
+                                <td class="py-4 px-6 text-gray-600 whitespace-nowrap">${formatarData(item.Data_Descarte)}</td>
+                                <td class="py-4 px-6">
+                                    <div class="font-semibold text-gray-900">${item.Nome_Local}</div>
+                                    <div class="text-xs text-gray-400">${item.Endereco}</div>
+                                </td>
+                                <td class="py-4 px-6">${badgeMaterial(item.Tipo_Residuo)}</td>
+                                <td class="py-4 px-6 font-semibold text-gray-800">${parseFloat(item.Peso_Total_Kg).toFixed(2)} kg</td>
+                                <td class="py-4 px-6 text-right font-bold text-green-600">+${item.Pontos_Gerados} pts</td>
+                            </tr>
+                        `;
+                    }
+                }).join('');
+            }
+
+            // Filtro por material
+            document.getElementById('filtro-material').addEventListener('change', (e) => {
+                renderizarTela(e.target.value);
+            });
+
+            // Busca inicial na API
+            try {
+                const resposta = await fetch(`/api/historico/${usuarioId}`);
+                const dados = await resposta.json();
+
+                if (!dados.sucesso) {
+                    alert(dados.mensagem || 'Não foi possível carregar o histórico.');
+                    window.location.href = 'index.html';
+                    return;
+                }
+
+                dadosGlobais = dados;
+                document.getElementById('historico-container').classList.remove('hidden');
+                renderizarTela('TODOS');
+            } catch (erro) {
+                alert('Erro ao conectar com o servidor Node.js.');
+            }
+        });
+    </script>
+</body>
+</html>

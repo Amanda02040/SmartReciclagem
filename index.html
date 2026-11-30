@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="overflow-x-hidden">
+<head>
+    <meta name="robots" content="noindex, nofollow">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Reciclagem</title>
+
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect width='24' height='24' rx='6' fill='%2314532d'/><g fill='none' stroke='%234ade80' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M5.5 15.75A7.5 7.5 0 0 1 15.75 5.5'/><path d='M14 4.4L16.1 5.7L14.7 7.6'/><path d='M18.5 8.25A7.5 7.5 0 0 1 8.25 18.5'/><path d='M10 19.6L7.9 18.3L9.3 16.4'/><path d='M9.5 14.5C9.5 11.2 11.8 9.2 14.8 9.2C14.8 12.2 12.8 14.5 9.5 14.5Z' fill='%234ade80' fill-opacity='0.3'/><path d='M9.5 14.5L12.6 11.4'/></g></svg>">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Script de Configuração de Cores do Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        eco: {
+                            light: '#e8f5e9',
+                            DEFAULT: '#4ade80',
+                            dark: '#166534',
+                            navbar: '#3f612d', 
+                            button: '#1a2e12' 
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Importação do seu arquivo JavaScript de interação do menu -->
+     <script src="toast.js"></script>
+    <script src="script.js" defer></script>
+</head>
+<body class="bg-gray-50 text-gray-800 antialiased flex flex-col min-h-screen font-sans overflow-x-hidden">
+
+    <!-- Navbar -->
+    <nav class="bg-eco-navbar text-white shadow-md relative z-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                
+                <div class="flex items-center gap-4">
+                    <!-- Ícone Menu Hambúrguer -->
+                    <button id="menu-open-btn" class="text-white hover:text-green-200 focus:outline-none transition p-2 cursor-pointer">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                    
+                    <a href="index.html" class="flex items-center gap-3 group">
+                        <!-- Emblema Minimalista: Ciclo + Folha -->
+                        <div class="w-9 h-9 rounded-xl bg-eco-button border border-eco/30 flex items-center justify-center text-eco shadow-sm group-hover:border-eco/70 transition-all duration-300">
+                            <svg class="w-5 h-5 group-hover:rotate-12 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M5.5 15.75A7.5 7.5 0 0 1 15.75 5.5" />
+                                <path d="M14 4.4L16.1 5.7L14.7 7.6" />
+                                <path d="M18.5 8.25A7.5 7.5 0 0 1 8.25 18.5" />
+                                <path d="M10 19.6L7.9 18.3L9.3 16.4" />
+                                <path d="M9.5 14.5C9.5 11.2 11.8 9.2 14.8 9.2C14.8 12.2 12.8 14.5 9.5 14.5Z" fill="currentColor" fill-opacity="0.25" />
+                                <path d="M9.5 14.5L12.6 11.4" />
+                            </svg>
+                        </div>
+
+                        <!-- Tipografia com Contraste -->
+                        <div class="flex items-baseline tracking-tight text-base sm:text-xl leading-none">
+                            <span class="font-extrabold text-white">Smart</span>
+                            <span class="font-light text-green-100 ml-1">Reciclagem</span>
+                            <span class="text-eco font-black ml-0.5">.</span>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Botões à direita -->
+                <div class="flex items-center gap-1.5 sm:gap-3">
+                    <button id="btn-abrir-login" class="px-3 py-1.5 text-xs sm:px-5 sm:py-2 sm:text-base rounded-lg border border-white/50 text-white font-medium hover:bg-white/10 transition whitespace-nowrap">
+                        Login
+                    </button>
+                    <button id="btn-registrar" class="px-3 py-1.5 text-xs sm:px-5 sm:py-2 sm:text-base rounded-lg bg-eco-button text-white font-medium hover:bg-black transition shadow-sm whitespace-nowrap">
+                        Registrar-se
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </nav>
+
+    <!-- Fundo escurecido (Overlay) para o menu -->
+    <div id="menu-overlay" class="fixed inset-0 bg-black/50 z-40 hidden opacity-0 transition-opacity duration-300 ease-in-out cursor-pointer"></div>
+
+    <!-- Menu Lateral (Drawer) -->
+    <div id="side-drawer" class="fixed top-0 left-0 h-full w-[320px] bg-white z-50 transform -translate-x-full transition-transform duration-300 ease-in-out flex flex-col shadow-2xl">
+        <div class="flex items-center justify-between p-6">
+            <span class="font-extrabold text-2xl text-gray-900 tracking-tight">SMART.</span>
+            <button id="menu-close-btn" class="w-8 h-8 flex items-center justify-center rounded-full bg-gray-100 text-gray-600 hover:bg-gray-200 transition cursor-pointer">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+        </div>
+
+        <div class="px-4 py-2 flex flex-col gap-1 flex-grow">
+            <a href="#" class="flex items-center justify-between px-4 py-3 bg-green-50 rounded-xl group transition">
+                <div class="flex items-center gap-3">
+                    <div class="w-1 h-5 bg-green-600 rounded-full"></div>
+                    <span class="font-semibold text-green-700">Início</span>
+                </div>
+                <svg class="w-4 h-4 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                </svg>
+            </a>
+            <a href="#" id="menu-btn-entenda-projeto" class="flex items-center justify-between pl-8 pr-4 py-3 rounded-xl text-gray-600 hover:bg-gray-50 hover:text-gray-900 font-medium transition">
+                <span>Entenda o Projeto</span>
+                <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+            </a>
+            <a href="#" id="menu-btn-ecopontos" class="flex items-center justify-between px-4 py-3 rounded-xl hover:bg-gray-50 text-gray-600 hover:text-gray-900 transition">
+                <span class="font-medium ml-4">EcoPontos</span>
+                <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+            </a>
+            <a href="historico.html" id="menu-btn-historico" class="flex items-center justify-between pl-8 pr-4 py-3 rounded-xl text-gray-600 hover:bg-gray-50 hover:text-gray-900 font-medium transition">
+                <span>Histórico</span>
+                <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+            </a>
+            <a href="recompensas.html" id="menu-btn-recompensas" class="flex items-center justify-between pl-8 pr-4 py-3 rounded-xl text-gray-600 hover:bg-gray-50 hover:text-gray-900 font-medium transition">
+                <span>Recompensas</span>
+                <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+            </a>
+            <!-- Botão Novo EcoPonto (Aparece só depois do Login) -->
+            <a href="#" id="menu-btn-registrar-ecoponto" class="hidden flex items-center justify-between px-4 py-3 mt-2 border border-blue-200 bg-blue-50 rounded-xl hover:bg-blue-100 text-blue-700 transition cursor-pointer">
+                <div class="flex items-center gap-3">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                    <span id="texto-menu-ecoponto" class="font-semibold">Registrar ecoponto</span>
+                </div>
+            </a>
+            <!-- Botão Registrar Descarte (Aparece só depois do Login) -->
+            <a href="#" id="menu-btn-registrar-descarte" class="hidden flex items-center justify-between px-4 py-3 mt-2 border border-yellow-200 bg-yellow-50 rounded-xl hover:bg-yellow-100 text-yellow-700 transition cursor-pointer">
+                <div class="flex items-center gap-3">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                    <span class="font-semibold">Registrar Descarte</span>
+                </div>
+            </a>
+        </div>
+
+        <div class="p-6 border-t border-gray-100">
+            <button type="button" id="menu-btn-minha-conta" class="block w-full py-3 bg-eco-navbar hover:bg-eco-button text-white text-center font-bold rounded-xl transition shadow-sm cursor-pointer">
+                Minha conta
+            </button>
+        </div>
+    </div>
+
+    <!-- Seção Hero -->
+    <header class="relative bg-eco-light py-20 lg:py-32 overflow-hidden">
+        <div class="absolute top-[-50px] right-[-50px] w-64 h-64 bg-green-200 rounded-full mix-blend-multiply filter blur-3xl opacity-70"></div>
+        <div class="absolute bottom-[-50px] left-[-50px] w-72 h-72 bg-green-300 rounded-full mix-blend-multiply filter blur-3xl opacity-50"></div>
+        
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center z-10">
+            <span class="text-eco-dark font-semibold tracking-wider uppercase text-sm mb-4 block">Transformação Sustentável</span>
+            <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-gray-900 mb-6 leading-tight">
+                Transforme seu Resíduo <br class="hidden md:block"> em <span class="text-eco-dark">Valor Real</span>
+            </h1>
+            <p class="mt-4 text-lg md:text-xl text-gray-600 max-w-3xl mx-auto mb-10">
+                A plataforma inteligente que recompensa você por descartar corretamente. 
+                Conectamos cidadãos a pontos de coleta, gerando pontos, benefícios e um impacto ambiental positivo.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <button id="btn-comece-reciclar" class="px-8 py-3 rounded-full bg-eco-dark text-white font-bold text-lg hover:bg-green-800 transition shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+                    Comece a Reciclar
+                </button>
+                <button id="btn-entenda-projeto" class="px-8 py-3 rounded-full bg-white text-eco-dark font-bold text-lg border border-green-200 hover:bg-green-50 transition shadow-sm">
+                    Entenda o Projeto
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Dashboard -->
+    <section class="py-16 bg-white flex-grow relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900">Visão Geral da sua Conta</h2>
+                <p class="mt-2 text-gray-500">Acompanhe seu impacto e resgate suas recompensas.</p>
+            </div>
+
+            <!-- MENSAGEM PARA QUANDO ESTIVER DESLOGADO -->
+            <div id="msg-facalogin" class="text-center py-10 bg-gray-50 rounded-2xl border border-dashed border-gray-300">
+                <p class="text-gray-500 font-medium text-lg">Faça o login para visualizar seus dados de reciclagem.</p>
+            </div>
+
+            <!-- Grid de Cards (Adicionado o id e a classe 'hidden' para começar escondido) -->
+            <div id="dashboard-cards" class="grid grid-cols-1 md:grid-cols-3 gap-8 hidden">
+                <!-- Card 1 -->
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 hover:shadow-md transition group">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-lg font-semibold text-gray-700">Saldo de Pontos</h3>
+                        <div class="p-3 bg-green-100 rounded-lg text-eco-dark group-hover:scale-110 transition-transform">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        </div>
+                    </div>
+                    <div id="saldo-pontos" class="text-4xl font-bold text-gray-900 mb-2">1.250 <span class="text-base font-medium text-gray-500">pts</span></div>
+                    <p class="text-sm text-green-600 font-medium flex items-center gap-1">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
+                        +300 pontos este mês
+                    </p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 hover:shadow-md transition group">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-lg font-semibold text-gray-700">Locais Próximos</h3>
+                        <div class="p-3 bg-blue-100 rounded-lg text-blue-600 group-hover:scale-110 transition-transform">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                        </div>
+                    </div>
+                    <div class="text-4xl font-bold text-gray-900 mb-2">5 <span class="text-base font-medium text-gray-500">Ecopontos</span></div>
+                    <p class="text-sm text-gray-500 font-medium">Num raio de 5km da sua casa</p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 hover:shadow-md transition group">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-lg font-semibold text-gray-700">Último Descarte</h3>
+                        <div class="p-3 bg-yellow-100 rounded-lg text-yellow-600 group-hover:scale-110 transition-transform">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+                        </div>
+                    </div>
+                    <div class="text-2xl font-bold text-gray-900 mb-1">2.5 kg</div>
+                    <p class="text-sm text-gray-600 font-medium mb-3">Plástico e Alumínio</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ================= RODAPÉ INSTITUCIONAL ================= -->
+    <footer class="bg-eco-button text-gray-300 mt-16 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                
+                <!-- Coluna 1: Marca e Propósito -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-8 h-8 rounded-full bg-eco-navbar flex items-center justify-center text-eco font-bold">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L4.5 20.29l.71.71L12 18l6.79 3 .71-.71z"/></svg>
+                        </div>
+                        <span class="font-bold text-lg text-white tracking-tight">Smart Reciclagem</span>
+                    </div>
+                    <p class="text-sm text-gray-400 leading-relaxed">
+                        Conectando cidadãos conscientes e pontos de coleta ativos para transformar resíduos recicláveis em impacto ambiental positivo e benefícios reais.
+                    </p>
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-semibold text-green-300">
+                        <span class="w-2 h-2 rounded-full bg-eco animate-pulse"></span>
+                        Alinhado às ODS 11 e 12 da ONU
+                    </div>
+                </div>
+
+                <!-- Coluna 2: Navegação Rápida -->
+                <div>
+                    <h3 class="text-xs font-extrabold uppercase tracking-wider text-white mb-4">Navegação Rápida</h3>
+                    <ul class="space-y-2.5 text-sm">
+                        <li>
+                            <button type="button" id="footer-btn-projeto" class="text-gray-400 hover:text-eco transition cursor-pointer">
+                                Entenda o Projeto
+                            </button>
+                        </li>
+                        <li>
+                            <button type="button" id="footer-btn-ecopontos" class="text-gray-400 hover:text-eco transition cursor-pointer">
+                                Encontrar EcoPontos Ativos
+                            </button>
+                        </li>
+                        <li>
+                            <a href="historico.html" class="text-gray-400 hover:text-eco transition">
+                                Histórico de Descartes
+                            </a>
+                        </li>
+                        <li>
+                            <a href="recompensas.html" class="text-gray-400 hover:text-eco transition">
+                                Catálogo de Recompensas
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Coluna 3: Ecossistema e Participação -->
+                <div>
+                    <h3 class="text-xs font-extrabold uppercase tracking-wider text-white mb-4">Como Participar</h3>
+                    <ul class="space-y-3 text-sm text-gray-400">
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-eco font-bold">✓</span>
+                            <span><strong class="text-gray-200">Cidadãos:</strong> separe seus materiais, entregue em um ponto parceiro e acumule pontos por quilo.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-eco font-bold">✓</span>
+                            <span><strong class="text-gray-200">EcoPontos:</strong> cadastre seu local com CEP validado e gerencie suas caçambas em tempo real.</span>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- Linha Inferior de Copyright -->
+            <div class="mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-400">
+                <p>© 2026 Smart Reciclagem. Todos os direitos reservados.</p>
+                <p>Tecnologia aplicada à sustentabilidade urbana.</p>
+            </div>
+        </div>
+    </footer>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <!-- ================= MODAIS (JANELAS) ================= -->
+    
+    <!-- Modal de Login -->
+    <div id="modal-login" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center">
+        <div class="bg-white p-8 rounded-2xl w-full max-w-md shadow-2xl">
+            <h2 class="text-3xl font-bold text-gray-900 mb-6 text-center">Entrar na Conta</h2>
+            <div class="space-y-4">
+                <input type="email" id="login-email" value="gabriel@email.com" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:border-green-500" placeholder="Seu E-mail">
+                <input type="password" id="login-senha" value="123456" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:border-green-500" placeholder="Sua Senha">
+                <button id="btn-entrar" class="w-full py-3 bg-eco-dark text-white rounded-lg font-bold hover:bg-green-800 transition">Entrar</button>
+                <button id="btn-fechar-login" class="w-full py-2 text-gray-500 hover:text-gray-800 font-medium">Cancelar</button>
+            </div>
+            <p id="msg-login" class="text-red-500 text-center mt-3 hidden">Login incorreto!</p>
+        </div>
+    </div>
+
+    <!-- Modal de Buscar EcoPonto (Com seleção e rota automática no Google Maps) -->
+    <div id="modal-pontos" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white p-8 rounded-2xl w-full max-w-lg shadow-2xl">
+            <h2 class="text-2xl font-bold text-gray-900 mb-2">Encontrar EcoPonto</h2>
+            <p class="text-gray-500 mb-6 text-sm">Pesquise por bairro, rua ou cidade e clique no ponto desejado para abrir a rota no GPS.</p>
+            
+            <div class="flex gap-2 mb-6">
+                <input type="text" id="busca-endereco" class="flex-grow p-3 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500" placeholder="Ex: Centro, Paulista, São Paulo...">
+                <button id="btn-buscar-ponto" class="px-5 py-3 bg-blue-600 text-white rounded-lg font-bold hover:bg-blue-700 transition cursor-pointer">Buscar</button>
+            </div>
+            
+            <!-- Onde os resultados clicáveis vão aparecer -->
+            <div id="lista-resultados" class="space-y-3 max-h-72 overflow-y-auto mb-4">
+                <!-- Os cards interativos serão injetados aqui pelo JavaScript -->
+            </div>
+            
+            <button id="btn-fechar-pontos" class="w-full py-2.5 bg-gray-100 text-gray-600 rounded-lg font-medium hover:bg-gray-200 transition cursor-pointer">Fechar Janela</button>
+        </div>
+    </div>
+    <!-- Modal de Criar Conta -->
+    <div id="modal-cadastro" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center">
+        <div class="bg-white p-8 rounded-2xl w-full max-w-md shadow-2xl">
+            <h2 class="text-3xl font-bold text-gray-900 mb-6 text-center">Criar Conta</h2>
+            <div class="space-y-4">
+                <input type="text" id="cad-nome" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:border-green-500" placeholder="Nome Completo">
+                <input type="text" id="cad-cpf" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:border-green-500" placeholder="CPF (Apenas números)">
+                <input type="email" id="cad-email" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:border-green-500" placeholder="E-mail">
+                <input type="password" id="cad-senha" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:border-green-500" placeholder="Senha">
+                <button id="btn-cadastrar" class="w-full py-3 bg-eco-button text-white rounded-lg font-bold hover:bg-black transition">Finalizar Cadastro</button>
+                <button id="btn-fechar-cadastro" class="w-full py-2 text-gray-500 hover:text-gray-800 font-medium">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Registrar EcoPonto (Com Validação de Endereço Real via ViaCEP) -->
+    <div id="modal-ecoponto" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white p-8 rounded-2xl w-full max-w-md shadow-2xl max-h-[90vh] overflow-y-auto">
+            <h2 class="text-2xl font-bold text-gray-900 mb-1 text-center">Registrar EcoPonto</h2>
+            <p class="text-xs text-gray-500 mb-5 text-center">Apenas endereços reais validados por CEP são aceitos na rede.</p>
+            
+            <div class="space-y-3.5">
+                <input type="text" id="eco-nome" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500" placeholder="Nome do Local (Ex: Recicla Centro)">
+                <input type="text" id="eco-cnpj" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500" placeholder="CNPJ">
+
+                <!-- Campo de CEP + Botão de Validação -->
+                <div class="flex gap-2">
+                    <input type="text" id="eco-cep" maxlength="9" class="flex-grow p-3 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500" placeholder="CEP (Ex: 01001-000)">
+                    <button type="button" id="btn-validar-cep" class="px-4 py-3 bg-gray-800 text-white text-sm rounded-lg font-semibold hover:bg-black transition whitespace-nowrap cursor-pointer">
+                        Validar CEP
+                    </button>
+                </div>
+
+                <!-- Mensagem de status da API ViaCEP -->
+                <p id="status-cep" class="text-xs font-medium hidden"></p>
+
+                <!-- Campos preenchidos e travados pela API -->
+                <input type="text" id="eco-rua" readonly class="w-full p-3 border border-gray-200 bg-gray-100 text-gray-600 rounded-lg text-sm cursor-not-allowed" placeholder="Rua / Bairro (preenchido automaticamente)">
+                
+                <div class="flex gap-2">
+                    <input type="text" id="eco-cidade" readonly class="w-2/3 p-3 border border-gray-200 bg-gray-100 text-gray-600 rounded-lg text-sm cursor-not-allowed" placeholder="Cidade - UF">
+                    <input type="text" id="eco-numero" class="w-1/3 p-3 border border-gray-300 rounded-lg text-sm focus:outline-none focus:border-blue-500" placeholder="Número">
+                </div>
+
+                <button id="btn-salvar-ecoponto" class="w-full py-3 bg-blue-600 text-white rounded-lg font-bold hover:bg-blue-700 transition cursor-pointer mt-2">
+                    Salvar Local
+                </button>
+                <button id="btn-fechar-ecoponto" class="w-full py-2 text-gray-500 hover:text-gray-800 font-medium cursor-pointer">
+                    Cancelar
+                </button>
+            </div>
+        </div>
+    </div>
+    <!-- Modal de Registrar Descarte (Exclusivo para Proprietários + Pontuação Automática) -->
+    <div id="modal-descarte" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white p-8 rounded-2xl w-full max-w-md shadow-2xl">
+            <h2 class="text-2xl font-bold text-gray-900 mb-1 text-center">Registrar Entrega</h2>
+            <p class="text-gray-500 mb-6 text-sm text-center">A pontuação é calculada automaticamente conforme o material e o peso.</p>
+            
+            <div class="space-y-4">
+                <input type="text" id="desc-cpf" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:border-yellow-500" placeholder="CPF do Cidadão (000.000.000-00)">
+                
+                <div>
+                    <label class="block text-xs font-semibold text-gray-600 mb-1">Modalidade do Resíduo</label>
+                   <select id="desc-tipo" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:border-yellow-500 bg-white font-medium text-gray-800">
+                        <option value="Plástico">Plástico</option>
+                        <option value="Papel e Papelão">Papel e Papelão</option>
+                        <option value="Vidro">Vidro</option>
+                        <option value="Metal">Metal</option>
+                        <option value="Eletrônicos">Eletrônicos</option>
+                    </select>
+                </div>
+
+                <div class="flex gap-3">
+                    <div class="w-1/2">
+                        <label class="block text-xs font-semibold text-gray-600 mb-1">Peso (Kg)</label>
+                        <input type="number" step="0.1" min="0.1" id="desc-peso" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:border-yellow-500" placeholder="Ex: 2.5">
+                    </div>
+                    <div class="w-1/2">
+                        <label class="block text-xs font-semibold text-gray-600 mb-1">Pontos Gerados</label>
+                        <input type="text" id="desc-pontos" readonly class="w-full p-3 border border-gray-200 bg-gray-100 text-gray-700 font-bold rounded-lg cursor-not-allowed select-none" placeholder="0 pts">
+                    </div>
+                </div>
+
+                <button id="btn-salvar-descarte" class="w-full py-3 bg-yellow-500 text-white rounded-lg font-bold hover:bg-yellow-600 transition cursor-pointer">
+                    Concluir e Enviar Pontos
+                </button>
+                <button id="btn-fechar-descarte" class="w-full py-2 text-gray-500 hover:text-gray-800 font-medium cursor-pointer">
+                    Cancelar
+                </button>
+            </div>
+        </div>
+    </div>
+    <!-- Modal "Entenda o Projeto" (Manifesto e Propósito) -->
+    <div id="modal-projeto" class="fixed inset-0 bg-black/65 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl w-full max-w-2xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+            
+            <!-- Topo Visual Inspirador -->
+            <div class="bg-eco-navbar text-white px-8 py-8 relative">
+                <button id="btn-fechar-projeto-x" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition cursor-pointer">
+                    ✕
+                </button>
+                <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-green-200 text-xs font-bold uppercase tracking-wider mb-3">
+                    Nosso Manifesto
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold leading-tight">
+                    E se cuidar do planeta também transformasse o seu dia a dia?
+                </h2>
+                <p class="text-green-100/90 text-sm sm:text-base mt-2 leading-relaxed">
+                    O Smart Reciclagem nasceu de uma inquietação simples: toneladas de materiais valiosos são desperdiçadas todos os dias apenas porque reciclar parecia difícil, distante ou invisível.
+                </p>
+            </div>
+
+            <!-- Corpo da História (Com rolagem suave) -->
+            <div class="p-6 sm:p-8 overflow-y-auto space-y-6 text-gray-700">
+                
+                <!-- Bloco de Propósito -->
+                <div class="bg-green-50/70 border border-green-100 rounded-2xl p-5">
+                    <h3 class="font-bold text-eco-dark text-base mb-1.5">Por que criamos esta rede?</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">
+                        Acreditamos que <strong>não existe lixo — existe recurso no lugar errado</strong>. Quando conectamos pessoas conscientes a pontos de coleta organizados no próprio bairro, cada garrafa, caixa de papelão ou eletrônico ganha uma segunda vida, limpando nossas cidades e movimentando a economia local.
+                    </p>
+                </div>
+
+                <!-- 3 Pilares do Projeto -->
+                <div>
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-3">Como geramos impacto real</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        
+                        <div class="p-4 rounded-2xl border border-gray-100 bg-gray-50/60">
+                            <div class="w-10 h-10 rounded-xl bg-green-100 text-eco-dark flex items-center justify-center mb-3 font-extrabold text-lg">
+                                01
+                            </div>
+                            <h4 class="font-bold text-gray-900 text-sm mb-1">Atitude que Vale</h4>
+                            <p class="text-xs text-gray-500 leading-relaxed">
+                                Seu gesto sustentável deixa de passar despercebido e vira pontuação acumulada a cada entrega realizada.
+                            </p>
+                        </div>
+
+                        <div class="p-4 rounded-2xl border border-gray-100 bg-gray-50/60">
+                            <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center mb-3 font-extrabold text-lg">
+                                02
+                            </div>
+                            <h4 class="font-bold text-gray-900 text-sm mb-1">Pontos Inteligentes</h4>
+                            <p class="text-xs text-gray-500 leading-relaxed">
+                                EcoPontos reais e ativos na sua região, com controle transparente para evitar superlotação e garantir coleta eficiente.
+                            </p>
+                        </div>
+
+                        <div class="p-4 rounded-2xl border border-gray-100 bg-gray-50/60">
+                            <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center mb-3 font-extrabold text-lg">
+                                03
+                            </div>
+                            <h4 class="font-bold text-gray-900 text-sm mb-1">Ciclo Vivo</h4>
+                            <p class="text-xs text-gray-500 leading-relaxed">
+                                Menos resíduos nos aterros, mais matéria-prima retornando à indústria e uma comunidade inteira engajada.
+                            </p>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Frase de Fechamento -->
+                <p class="text-center text-sm font-medium text-gray-500 italic pt-1">
+                    "Pequenas escolhas, repetidas por milhares de pessoas, mudam o futuro de uma cidade inteira."
+                </p>
+            </div>
+
+            <!-- Rodapé com Ações -->
+            <div class="px-6 sm:px-8 py-4 bg-gray-50 border-t border-gray-100 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <button id="btn-fechar-projeto" class="w-full sm:w-auto px-5 py-2.5 text-sm font-semibold text-gray-600 hover:text-gray-900 transition cursor-pointer">
+                    Voltar para a tela inicial
+                </button>
+                <button id="btn-projeto-ir-reciclar" class="w-full sm:w-auto px-6 py-2.5 bg-eco-dark text-white text-sm font-bold rounded-xl hover:bg-green-800 transition shadow-sm cursor-pointer">
+                    Encontrar um EcoPonto agora →
+                </button>
+            </div>
+
+        </div>
+    </div>
+    <!-- Modal "Minha Conta" (Perfil, Edição de Dados e Logout) -->
+    <div id="modal-minha-conta" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl w-full max-w-md shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+            
+            <!-- Cabeçalho do Perfil -->
+            <div class="bg-eco-navbar text-white px-7 py-6 relative">
+                <button id="btn-fechar-conta-x" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition cursor-pointer">
+                    ✕
+                </button>
+                <div class="flex items-center gap-4">
+                    <div id="conta-avatar" class="w-14 h-14 rounded-2xl bg-eco-button text-eco flex items-center justify-center text-xl font-extrabold shadow-inner">
+                        US
+                    </div>
+                    <div>
+                        <span id="conta-badge-perfil" class="inline-block px-2.5 py-0.5 rounded-full bg-white/15 text-green-200 text-[11px] font-bold uppercase tracking-wider mb-1">
+                            Cidadão Reciclador
+                        </span>
+                        <h2 id="conta-titulo-nome" class="text-xl font-extrabold leading-tight">Minha Conta</h2>
+                        <p id="conta-subtitulo-saldo" class="text-xs text-green-100/80 mt-0.5">Saldo atual: 0 pts</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Formulário de Dados -->
+            <div class="p-7 overflow-y-auto space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-gray-600 mb-1">Nome Completo</label>
+                    <input type="text" id="conta-nome" class="w-full p-3 border border-gray-300 rounded-xl text-sm focus:outline-none focus:border-eco-dark">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-gray-600 mb-1 flex items-center gap-1">
+                        CPF (Definitivo)
+                        <svg class="w-3.5 h-3.5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                    </label>
+                    <input type="text" id="conta-cpf" disabled class="w-full p-3 border border-gray-200 bg-gray-100 text-gray-500 rounded-xl text-sm cursor-not-allowed select-none">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-gray-600 mb-1">E-mail de Acesso</label>
+                    <input type="email" id="conta-email" class="w-full p-3 border border-gray-300 rounded-xl text-sm focus:outline-none focus:border-eco-dark">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-gray-600 mb-1">Nova Senha <span class="text-gray-400 font-normal">(deixe em branco para manter a atual)</span></label>
+                    <input type="password" id="conta-senha" class="w-full p-3 border border-gray-300 rounded-xl text-sm focus:outline-none focus:border-eco-dark" placeholder="••••••••">
+                </div>
+
+                <div class="pt-2 space-y-2.5">
+                    <button type="button" id="btn-salvar-conta" class="w-full py-3 bg-eco-dark hover:bg-green-800 text-white font-bold rounded-xl transition shadow-sm cursor-pointer">
+                        Salvar Alterações
+                    </button>
+
+                    <button type="button" id="btn-sair-conta" class="w-full py-2.5 border border-red-200 bg-red-50/70 hover:bg-red-100 text-red-600 font-bold text-sm rounded-xl transition cursor-pointer flex items-center justify-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path></svg>
+                        Sair da Conta
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</body>
+</html>

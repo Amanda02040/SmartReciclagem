@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta name="robots" content="noindex, nofollow">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recompensas | Smart Reciclagem</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="toast.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        eco: {
+                            light: '#e8f5e9',
+                            DEFAULT: '#4ade80',
+                            dark: '#166534',
+                            navbar: '#3f612d',
+                            button: '#1a2e12'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 text-gray-800 antialiased flex flex-col min-h-screen font-sans">
+
+    <!-- Navbar Superior -->
+    <nav class="bg-eco-navbar text-white shadow-md">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center gap-4">
+                    <a href="index.html" class="flex items-center gap-2 px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20 transition text-sm font-medium">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                        Voltar ao Início
+                    </a>
+                    <span class="font-bold text-lg tracking-tight hidden sm:inline">Catálogo de Recompensas</span>
+                </div>
+                <div id="rec-user-badge" class="px-4 py-1.5 rounded-lg bg-eco-button text-white text-sm font-medium">
+                    Carregando...
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Conteúdo Principal -->
+    <main id="recompensas-container" class="max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10 hidden">
+
+        <!-- Banner de Saldo + Filtro -->
+        <div class="bg-white rounded-3xl shadow-sm border border-gray-100 p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div>
+                <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-green-100 text-eco-dark mb-2">
+                    Clube de Benefícios
+                </span>
+                <h1 class="text-2xl sm:text-3xl font-extrabold text-gray-900">Troque seus pontos por valor real</h1>
+                <p class="text-sm text-gray-500 mt-1">Escolha um benefício abaixo e gere seu voucher na hora.</p>
+            </div>
+
+            <div class="bg-green-50 border border-green-200 rounded-2xl px-6 py-4 flex items-center gap-4">
+                <div class="w-12 h-12 rounded-xl bg-eco-dark text-white flex items-center justify-center font-extrabold">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                </div>
+                <div>
+                    <p class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Seu Saldo Atual</p>
+                    <p id="saldo-disponivel" class="text-3xl font-extrabold text-eco-dark">0 <span class="text-sm font-semibold">pts</span></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filtros por Categoria -->
+        <div class="flex flex-wrap items-center gap-2">
+            <button data-cat="TODAS" class="btn-filtro-cat px-4 py-2 rounded-full text-xs font-bold bg-eco-dark text-white transition cursor-pointer">Todas</button>
+            <button data-cat="Mobilidade" class="btn-filtro-cat px-4 py-2 rounded-full text-xs font-bold bg-white border border-gray-200 text-gray-600 hover:bg-gray-100 transition cursor-pointer">Mobilidade</button>
+            <button data-cat="Utilidade Pública" class="btn-filtro-cat px-4 py-2 rounded-full text-xs font-bold bg-white border border-gray-200 text-gray-600 hover:bg-gray-100 transition cursor-pointer">Utilidade Pública</button>
+            <button data-cat="Sustentabilidade" class="btn-filtro-cat px-4 py-2 rounded-full text-xs font-bold bg-white border border-gray-200 text-gray-600 hover:bg-gray-100 transition cursor-pointer">Sustentabilidade</button>
+            <button data-cat="Comércio Local" class="btn-filtro-cat px-4 py-2 rounded-full text-xs font-bold bg-white border border-gray-200 text-gray-600 hover:bg-gray-100 transition cursor-pointer">Comércio Local</button>
+            <button data-cat="Cultura e Lazer" class="btn-filtro-cat px-4 py-2 rounded-full text-xs font-bold bg-white border border-gray-200 text-gray-600 hover:bg-gray-100 transition cursor-pointer">Cultura e Lazer</button>
+        </div>
+
+        <!-- Grid de Recompensas -->
+        <section>
+            <div id="grid-recompensas" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Cards gerados via JavaScript -->
+            </div>
+        </section>
+
+        <!-- Seção: Meus Vouchers Resgatados -->
+        <section class="bg-white rounded-3xl shadow-sm border border-gray-100 overflow-hidden">
+            <div class="px-6 py-5 border-b border-gray-100 flex items-center justify-between">
+                <div>
+                    <h2 class="text-lg font-bold text-gray-900">Meus Vouchers Resgatados</h2>
+                    <p class="text-xs text-gray-500">Apresente o código abaixo no estabelecimento ou plataforma parceira.</p>
+                </div>
+                <span id="contador-vouchers" class="text-xs font-semibold text-gray-500 bg-gray-100 px-3 py-1 rounded-full">0 vouchers</span>
+            </div>
+
+            <div id="vouchers-vazio" class="py-12 px-6 text-center hidden">
+                <p class="text-gray-500 font-medium text-sm">Você ainda não resgatou nenhuma recompensa.</p>
+                <p class="text-xs text-gray-400 mt-1">Acumule pontos reciclando nos EcoPontos e troque acima!</p>
+            </div>
+
+            <div id="lista-vouchers" class="divide-y divide-gray-100">
+                <!-- Vouchers preenchidos via JavaScript -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Modal de Voucher Gerado com Sucesso -->
+    <div id="modal-voucher" class="fixed inset-0 bg-black/65 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl w-full max-w-md p-8 text-center shadow-2xl">
+            <div class="w-16 h-16 rounded-full bg-green-100 text-eco-dark flex items-center justify-center mx-auto mb-4">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+            </div>
+            <h3 class="text-2xl font-extrabold text-gray-900">Resgate Concluído!</h3>
+            <p id="modal-voucher-titulo" class="text-sm text-gray-600 mt-1">Seu benefício já está disponível.</p>
+
+            <div class="my-6 p-4 bg-gray-50 border-2 border-dashed border-green-400 rounded-2xl">
+                <p class="text-xs uppercase font-bold text-gray-400 tracking-wider mb-1">Código do seu Voucher</p>
+                <p id="modal-voucher-codigo" class="text-2xl font-black tracking-widest text-eco-dark select-all">SMART-0000-BR</p>
+            </div>
+
+            <button id="btn-fechar-modal-voucher" class="w-full py-3 bg-eco-dark text-white font-bold rounded-xl hover:bg-green-800 transition cursor-pointer">
+                Concluir
+            </button>
+        </div>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const usuarioId = localStorage.getItem('smart_user_id');
+            const usuarioNome = localStorage.getItem('smart_user_nome');
+
+            if (!usuarioId) {
+                alert('Faça login para acessar o catálogo de recompensas!');
+                window.location.href = 'index.html';
+                return;
+            }
+
+            document.getElementById('rec-user-badge').innerText = 'Olá, ' + usuarioNome.split(' ')[0];
+
+            let saldoAtual = 0;
+            let listaRecompensas = [];
+            let listaResgates = [];
+            let categoriaAtiva = 'TODAS';
+
+            function badgeCategoria(cat) {
+                const cores = {
+                    'Mobilidade': 'bg-blue-100 text-blue-700',
+                    'Utilidade Pública': 'bg-amber-100 text-amber-700',
+                    'Sustentabilidade': 'bg-emerald-100 text-emerald-700',
+                    'Comércio Local': 'bg-purple-100 text-purple-700',
+                    'Cultura e Lazer': 'bg-rose-100 text-rose-700'
+                };
+                return cores[cat] || 'bg-gray-100 text-gray-700';
+            }
+
+            function formatarData(dataIso) {
+                if (!dataIso) return '';
+                const d = new Date(dataIso);
+                return d.toLocaleDateString('pt-BR') + ' às ' + d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+            }
+
+            function renderizarTela() {
+                document.getElementById('saldo-disponivel').innerHTML = `${saldoAtual} <span class="text-sm font-semibold">pts</span>`;
+
+                const filtradas = categoriaAtiva === 'TODAS'
+                    ? listaRecompensas
+                    : listaRecompensas.filter(r => r.Categoria === categoriaAtiva);
+
+                const gridEl = document.getElementById('grid-recompensas');
+                gridEl.innerHTML = filtradas.map(item => {
+                    const podeResgatar = saldoAtual >= item.Pontos_Necessarios && item.Estoque > 0;
+                    const faltam = item.Pontos_Necessarios - saldoAtual;
+
+                    let botaoHtml = '';
+                    if (item.Estoque <= 0) {
+                        botaoHtml = `<button disabled class="w-full py-3 rounded-xl bg-gray-100 text-gray-400 font-bold text-sm cursor-not-allowed">Esgotado</button>`;
+                    } else if (podeResgatar) {
+                        botaoHtml = `<button data-id="${item.ID_Recompensa}" data-titulo="${item.Titulo}" data-pontos="${item.Pontos_Necessarios}" class="btn-resgatar w-full py-3 rounded-xl bg-eco-dark hover:bg-green-800 text-white font-bold text-sm transition shadow-sm cursor-pointer">Resgatar agora</button>`;
+                    } else {
+                        botaoHtml = `<button disabled class="w-full py-3 rounded-xl bg-gray-100 text-gray-500 font-semibold text-xs cursor-not-allowed">Faltam ${faltam} pts</button>`;
+                    }
+
+                    return `
+                        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 flex flex-col justify-between hover:shadow-md transition">
+                            <div>
+                                <div class="flex items-center justify-between gap-2 mb-4">
+                                    <span class="px-2.5 py-1 rounded-full text-xs font-bold ${badgeCategoria(item.Categoria)}">${item.Categoria}</span>
+                                    <span class="text-xs font-medium text-gray-400">${item.Estoque} disponíveis</span>
+                                </div>
+                                <h3 class="text-lg font-extrabold text-gray-900 leading-snug">${item.Titulo}</h3>
+                                <p class="text-xs font-semibold text-eco-dark mt-0.5 mb-3">Parceiro: ${item.Parceiro}</p>
+                                <p class="text-sm text-gray-600 leading-relaxed mb-6">${item.Descricao}</p>
+                            </div>
+
+                            <div class="pt-4 border-t border-gray-100">
+                                <div class="flex items-baseline justify-between mb-3">
+                                    <span class="text-xs font-semibold text-gray-400 uppercase">Valor</span>
+                                    <span class="text-2xl font-extrabold text-gray-900">${item.Pontos_Necessarios} <span class="text-xs font-semibold text-gray-500">pts</span></span>
+                                </div>
+                                ${botaoHtml}
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                // Eventos dos botões de resgate
+                document.querySelectorAll('.btn-resgatar').forEach(btn => {
+                    btn.addEventListener('click', async () => {
+                        const idRecompensa = btn.getAttribute('data-id');
+                        const titulo = btn.getAttribute('data-titulo');
+                        const pontos = btn.getAttribute('data-pontos');
+
+                        if (!confirm(`Confirmar o resgate de "${titulo}" por ${pontos} pontos?`)) return;
+
+                        try {
+                            const resp = await fetch('/api/recompensas/resgatar', {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify({
+                                    id_cidadao: usuarioId,
+                                    id_recompensa: idRecompensa
+                                })
+                            });
+                            const resJson = await resp.json();
+
+                            if (resJson.sucesso) {
+                                document.getElementById('modal-voucher-titulo').innerText = titulo;
+                                document.getElementById('modal-voucher-codigo').innerText = resJson.codigoVoucher;
+                                document.getElementById('modal-voucher').classList.remove('hidden');
+                                await carregarDados();
+                            } else {
+                                alert(resJson.mensagem);
+                            }
+                        } catch (erro) {
+                            alert('Erro ao conectar ao servidor para concluir o resgate.');
+                        }
+                    });
+                });
+
+                // Renderizar lista de vouchers já resgatados
+                const listaVouchersEl = document.getElementById('lista-vouchers');
+                const vazioEl = document.getElementById('vouchers-vazio');
+                document.getElementById('contador-vouchers').innerText = `${listaResgates.length} ${listaResgates.length === 1 ? 'voucher' : 'vouchers'}`;
+
+                if (listaResgates.length === 0) {
+                    listaVouchersEl.innerHTML = '';
+                    vazioEl.classList.remove('hidden');
+                } else {
+                    vazioEl.classList.add('hidden');
+                    listaVouchersEl.innerHTML = listaResgates.map(v => `
+                        <div class="p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-gray-50 transition">
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <h4 class="font-bold text-gray-900">${v.Titulo}</h4>
+                                    <span class="px-2 py-0.5 rounded-full text-xs font-bold ${badgeCategoria(v.Categoria)}">${v.Categoria}</span>
+                                </div>
+                                <p class="text-xs text-gray-500 mt-1">Parceiro: <strong>${v.Parceiro}</strong> • Resgatado em ${formatarData(v.Data_Resgate)} (-${v.Pontos_Gastos} pts)</p>
+                            </div>
+                            <div class="px-4 py-2 bg-green-50 border border-green-200 rounded-xl text-center">
+                                <span class="block text-[10px] font-bold uppercase text-gray-400">Voucher</span>
+                                <span class="font-mono font-extrabold text-sm text-eco-dark select-all">${v.Codigo_Voucher}</span>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+            }
+
+            // Filtros de categoria
+            document.querySelectorAll('.btn-filtro-cat').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    categoriaAtiva = btn.getAttribute('data-cat');
+                    document.querySelectorAll('.btn-filtro-cat').forEach(b => {
+                        b.className = 'btn-filtro-cat px-4 py-2 rounded-full text-xs font-bold bg-white border border-gray-200 text-gray-600 hover:bg-gray-100 transition cursor-pointer';
+                    });
+                    btn.className = 'btn-filtro-cat px-4 py-2 rounded-full text-xs font-bold bg-eco-dark text-white transition cursor-pointer';
+                    renderizarTela();
+                });
+            });
+
+            document.getElementById('btn-fechar-modal-voucher').addEventListener('click', () => {
+                document.getElementById('modal-voucher').classList.add('hidden');
+            });
+
+            async function carregarDados() {
+                try {
+                    const resp = await fetch(`/api/recompensas/${usuarioId}`);
+                    const dados = await resp.json();
+
+                    if (!dados.sucesso) {
+                        alert(dados.mensagem || 'Erro ao carregar recompensas.');
+                        window.location.href = 'index.html';
+                        return;
+                    }
+
+                    saldoAtual = dados.saldoAtual;
+                    listaRecompensas = dados.recompensas;
+                    listaResgates = dados.resgates;
+
+                    document.getElementById('recompensas-container').classList.remove('hidden');
+                    renderizarTela();
+                } catch (erro) {
+                    alert('Erro ao conectar com o servidor Node.js.');
+                }
+            }
+
+            carregarDados();
+        });
+    </script>
+</body>
+</html>
